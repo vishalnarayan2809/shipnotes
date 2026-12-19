@@ -14,7 +14,8 @@ from .risk import find_risks, heuristic_notes
 log = logging.getLogger("shipnotes")
 
 TOTAL_BUDGET = 17.0  # seconds; leaves headroom under the 20 s target for agent messaging
-GITHUB_TIMEOUT = 8.0
+GITHUB_TIMEOUT = 6.0  # per request
+GITHUB_BUDGET = 11.0  # whole fetch phase
 MIN_LLM_TIME = 3.0
 CACHE_TTL = 600.0
 MAX_RISKS_SHOWN = 8
@@ -46,7 +47,11 @@ def merge_risks(heur: list[Risk], model_risks: list[dict], changes: list[Change]
 
 async def build_report(repo: str, days: int) -> Report:
     t0 = time.monotonic()
-    changes, caveats = await fetch_changes(repo, days, timeout=GITHUB_TIMEOUT)
+    try:
+        changes, caveats = await asyncio.wait_for(
+            fetch_changes(repo, days, timeout=GITHUB_TIMEOUT), GITHUB_BUDGET)
+    except asyncio.TimeoutError as e:
+        raise GitHubError("GitHub is responding slowly right now. Please try again in a minute.") from e
     t_fetch = time.monotonic() - t0
 
     heur_risks = find_risks(changes)
