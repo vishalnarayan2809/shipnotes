@@ -1,0 +1,100 @@
+from shipnotes.models import Change, FileChange
+from shipnotes.risk import assess, classify, find_risks, heuristic_notes
+
+
+def ch(title="Update stuff", files=(), author="alice", labels=(), body="", ref="#1"):
+    return Change(kind="pr", ref=ref, title=title, url="u", author=author, body=body,
+                  labels=list(labels), files=[FileChange(*f) for f in files])
+
+
+def has(reasons, word):
+    return any(word in r for r in reasons)
+
+
+def test_migration():
+    assert has(assess(ch(files=[("db/migrations/0042_add_col.py", 20, 0)])), "migration")
+    assert has(assess(ch(files=[("prisma/schema.prisma", 2, 1)])), "migration")
+    assert has(assess(ch(files=[("sql/seed.sql", 2, 1)])), "migration")
+
+
+def test_dependency_bump():
+    r = assess(ch(files=[("package.json", 1, 1), ("package-lock.json", 50, 40)]))
+    assert has(r, "dependency") and "package.json" in r[0]
+    assert has(assess(ch(author="dependabot[bot]", title="Bump x from 1 to 2")), "dependency")
+
+
+def test_auth_and_ci():
+    assert has(assess(ch(files=[("src/auth/session.ts", 5, 5)])), "auth/security")
+    assert has(assess(ch(files=[("lib/oauth_client.py", 5, 5)])), "auth/security")
+    assert has(assess(ch(files=[(".github/workflows/release.yml", 3, 1)])), "CI")
+    # "author.py" must not look like auth code
+    assert not has(assess(ch(files=[("src/author_list.py", 5, 5)])), "auth/security")
+
+
+def test_breaking():
+    assert has(assess(ch(title="feat(api)!: drop v1 endpoints")), "breaking")
+    assert has(assess(ch(body="BREAKING CHANGE: renamed option")), "breaking")
+    assert has(assess(ch(labels=["breaking-change"])), "breaking")
+    assert has(assess(ch(files=[("api/openapi.yaml", 2, 40)])), "removes from API")
+
+
+def test_large_diff_without_tests():
+    big = [("src/engine.py", 450, 100)]
+    assert has(assess(ch(files=big)), "no test")
+    assert not has(assess(ch(files=big + [("tests/test_engine.py", 30, 0)])), "no test")
+    # docs and lockfiles don't count toward size
+    assert not has(assess(ch(files=[("docs/guide.md", 900, 0), ("yarn.lock", 3000, 0)])), "no test")
+
+
+def test_safe_change_has_no_risks():
+    assert assess(ch(files=[("src/button.tsx", 10, 2)])) == []
+
+
+def test_find_risks_orders_by_reason_count():
+    a = ch(ref="#1", files=[("src/auth/x.py", 1, 1)])
+    b = ch(ref="#2", files=[("migrations/1.py", 1, 1), ("requirements.txt", 1, 1)])
+    c = ch(ref="#3", files=[("src/ui.py", 1, 1)])
+    assert [r.ref for r in find_risks([a, b, c])] == ["#2", "#1"]
+
+
+def test_classify():
+    assert classify(ch(title="feat: dark mode (#12)")) == ("new", "Dark mode")
+    assert classify(ch(title="fix(ui): crash on save"))[0] == "fixed"
+    assert classify(ch(title="Add CSV export"))[0] == "new"
+    assert classify(ch(title="Speed up search", labels=["bug"]))[0] == "fixed"
+    assert classify(ch(title="chore: tidy"))[0] is None
+    assert classify(ch(title="Bump x", author="dependabot[bot]"))[0] is None
+    assert classify(ch(title="Make search faster"))[0] == "improved"
+
+
+def test_heuristic_notes():
+    out = heuristic_notes([ch(title="feat: a", ref="#1"), ch(title="fix: b", ref="#2"), ch(title="ci: c", ref="#3")])
+    assert out == {"new": ["A (#1)"], "improved": [], "fixed": ["B (#2)"]}
+
+
+def test_security_word_matching():
+    from shipnotes.risk import _is_security_path as sec
+    assert sec("src/authMiddleware.ts") and sec("app/Sessions/store.rb") and sec("utils/passwords.py")
+    assert not sec("src/AuthorCard.tsx") and not sec("docs/tokenizer.md") and not sec("lib/oauthor.py")
+
+
+def test_version_only_manifest_is_not_a_dep_change():
+    assert not has(assess(ch(title="release: v8.4.4", files=[("package.json", 1, 1)])), "dependency")
+    assert has(assess(ch(title="chore: bump eslint", files=[("package.json", 1, 1)])), "dependency")
+    assert has(assess(ch(files=[("requirements-dev.txt", 1, 1)])), "dependency")
+
+
+def test_possibly_breaking():
+    assert has(assess(ch(title="Drop support for Python 3.10")), "possibly breaking")
+    assert has(assess(ch(title="Rename the --out flag to --output")), "possibly breaking")
+    assert not has(assess(ch(title="Remove unused helper")), "breaking")
+
+
+def test_gitmoji_and_noise():
+    assert classify(ch(title="✨ Include Pydantic skills (#16968)")) == ("new", "Include Pydantic skills")
+    assert classify(ch(title="🐛 Fix Depends with annotations"))[0] == "fixed"
+    assert classify(ch(title="🔖 Release version 0.168.3"))[0] is None
+    assert classify(ch(title="📝 Update release notes"))[0] is None
+    assert classify(ch(title="release: v8.4.4"))[0] is None
+    assert classify(ch(title="release: create-vite@9.4.1"))[0] is None
+    assert classify(ch(title="fix(deps): update all non-major dependencies"))[0] is None
