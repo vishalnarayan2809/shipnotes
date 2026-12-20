@@ -52,7 +52,7 @@ set -a; source .env; set +a
 ## Run
 
 ```bash
-pytest -q                                              # unit tests
+pytest -q                                              # unit tests (expect 31 passed)
 python scripts/check_nebius.py                         # verify key, model, latency
 python -m shipnotes.cli "fastapi/fastapi last 7 days"  # one job, no agent, prints timing
 AGENT_MAILBOX=false python scripts/chat_smoke.py       # chat protocol round trip, in-process
