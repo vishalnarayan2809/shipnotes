@@ -12,7 +12,7 @@ from .models import Change, Risk
 # provider -> (base URL, default open-weight model, API key env var, display name)
 # Defaults are overridable via LLM_BASE_URL / LLM_MODEL; confirm them in the provider's console.
 PROVIDERS = {
-    "groq": ("https://api.groq.com/openai/v1", "llama-3.3-70b-versatile", "GROQ_API_KEY", "Groq"),
+    "groq": ("https://api.groq.com/openai/v1", "openai/gpt-oss-120b", "GROQ_API_KEY", "Groq"),
     "nebius": ("https://api.studio.nebius.com/v1/", "meta-llama/Llama-3.3-70B-Instruct", "NEBIUS_API_KEY", "Nebius"),
 }
 
@@ -72,6 +72,13 @@ def base_url() -> str:
 def provider_label() -> str:
     p = provider()
     return PROVIDERS[p][3] if p else "no model"
+
+
+def extra_params(model: str) -> dict:
+    """Reasoning models (gpt-oss) think before answering; keep that short so we stay under 20 s."""
+    if "gpt-oss" in model.lower():
+        return {"reasoning_effort": "low"}
+    return {}
 
 
 def _client(timeout: float) -> AsyncOpenAI:
@@ -136,8 +143,9 @@ async def write_notes(changes: list[Change], risks: list[Risk], repo: str, days:
             model=model_name(),
             messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
             temperature=0.2,
-            max_tokens=1200,
+            max_tokens=2500,
             response_format={"type": "json_object"},
+            **extra_params(model_name()),
         )
     except Exception as e:  # timeouts, HTTP errors, unsupported response_format...
         raise LLMError(f"{type(e).__name__}: {e}") from e

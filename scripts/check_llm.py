@@ -23,10 +23,14 @@ async def main():
     want = llm.model_name()
     print("model =", want, "(available)" if want in models else "(NOT in list: set LLM_MODEL in .env)")
     t = time.monotonic()
-    r = await c.chat.completions.create(model=want, max_tokens=20,
-                                        messages=[{"role": "user", "content": 'Reply with {"ok": true}'}],
-                                        response_format={"type": "json_object"})
-    print(f"test call: {time.monotonic() - t:.2f}s ->", r.choices[0].message.content)
+    try:
+        r = await c.chat.completions.create(
+            model=want, max_tokens=300,
+            messages=[{"role": "user", "content": 'Reply with the JSON object {"ok": true}'}],
+            response_format={"type": "json_object"}, **llm.extra_params(want))
+        print(f"test call: {time.monotonic() - t:.2f}s ->", r.choices[0].message.content)
+    except Exception as e:  # noqa: BLE001
+        sys.exit(f"test call FAILED: {type(e).__name__}: {str(e)[:300]}")
 
 
 asyncio.run(main())

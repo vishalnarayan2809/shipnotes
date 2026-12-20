@@ -54,8 +54,13 @@ def test_provider_selection(monkeypatch):
     monkeypatch.setenv("NEBIUS_API_KEY", "x")
     assert llm.provider() == "nebius" and "nebius" in llm.base_url()
     monkeypatch.setenv("GROQ_API_KEY", "y")
-    assert llm.provider() == "groq" and llm.model_name() == "llama-3.3-70b-versatile"
+    assert llm.provider() == "groq" and llm.model_name() == "openai/gpt-oss-120b"
     monkeypatch.setenv("LLM_PROVIDER", "nebius")
     assert llm.provider() == "nebius" and llm.model_name() == "meta-llama/Llama-3.3-70B-Instruct"
     monkeypatch.setenv("LLM_MODEL", "custom/model")
     assert llm.model_name() == "custom/model"
+
+
+def test_extra_params_only_for_reasoning_models():
+    assert llm.extra_params("openai/gpt-oss-120b") == {"reasoning_effort": "low"}
+    assert llm.extra_params("qwen/qwen3.8-27b") == {}
