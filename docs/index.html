@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipnotes: release notes and a reviewer risk list from a week of GitHub changes</title>
+  <meta name="description" content="Name a public GitHub repo and a time window. Shipnotes writes release notes your users understand and flags risky changes for reviewers. Try it here with no sign-in.">
+  <meta property="og:title" content="Shipnotes">
+  <meta property="og:description" content="Release notes your users understand, plus what your reviewers should double-check. No sign-in needed.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="wrap hero">
+    <p class="kicker">A Fetch.ai agent · Merry Shipmas 2026</p>
+    <h1>Shipnotes</h1>
+    <p class="lede">What shipped this week, in words your users understand, plus what your reviewers should double-check.</p>
+    <ul class="badges"><li>No sign-in</li><li>Any public GitHub repo</li><li>Runs in your browser</li></ul>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-labelledby="ex-h">
+      <div class="card-head">
+        <h2 id="ex-h">Example: a real run</h2>
+        <button class="ghost" id="copy-sample-md" type="button">Copy as Markdown</button>
+      </div>
+      <p class="ask-line">Asked: <q id="sample-request"></q></p>
+      <div class="split">
+        <details class="input" open>
+          <summary>Input: <span id="sample-count"></span> from GitHub</summary>
+          <ul id="sample-input" class="commits"></ul>
+        </details>
+        <div class="output" id="sample-output"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="try-h">
+      <h2 id="try-h">Try it on any public repo</h2>
+      <form id="try" autocomplete="off">
+        <label for="q" class="sr">Repo and time window</label>
+        <input id="q" name="q" placeholder="fastapi/fastapi last 7 days" spellcheck="false">
+        <button id="run" type="submit">Write release notes</button>
+      </form>
+      <p class="chips">Try:
+        <button type="button" data-q="fastapi/fastapi last 7 days">fastapi/fastapi, 7 days</button>
+        <button type="button" data-q="pallets/flask last month">pallets/flask, last month</button>
+        <button type="button" data-q="vishalnarayan2809/shipnotes last 7 days">this project, 7 days</button>
+      </p>
+      <p class="fine">Your browser asks GitHub's public API directly, about 30 requests per run. GitHub allows 60 an hour per network without sign-in.</p>
+      <div id="live" hidden>
+        <div class="card-head"><p id="live-status" class="status" aria-live="polite"></p><button class="ghost" id="copy-md" type="button">Copy as Markdown</button></div>
+        <div id="live-output" class="output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card agent" aria-labelledby="agent-h">
+      <h2 id="agent-h">The full agent, on ASI:One</h2>
+      <p>This page runs Shipnotes' rule-based path: notes grouped from PR and commit titles, and the same reviewer risk rules. The agent on ASI:One does the same work and then has an open-weight model rewrite the notes in plain language. ASI:One needs a free account.</p>
+      <p class="ask-box"><code id="ask">What shipped in fastapi/fastapi in the last 7 days?</code> <button class="ghost" id="copy-ask" type="button">Copy</button></p>
+      <p class="links">
+        <a class="btn" href="https://asi1.ai/ai/agent1qvjpahyy8x0khm89zet868ssa9agr4nsepstzepvfgmawyke3fffv3lpwte" target="_blank" rel="noopener">Chat with Shipnotes on ASI:One</a>
+        <a href="https://agentverse.ai/agents/details/agent1qvjpahyy8x0khm89zet868ssa9agr4nsepstzepvfgmawyke3fffv3lpwte/profile" target="_blank" rel="noopener">Agentverse profile</a>
+        <a href="https://github.com/vishalnarayan2809/shipnotes" target="_blank" rel="noopener">Source on GitHub</a>
+      </p>
+    </section>
+
+    <section class="how" aria-labelledby="how-h">
+      <h2 id="how-h">What it flags for reviewers</h2>
+      <ul>
+        <li><b>Breaking changes:</b> <code>feat!:</code> titles, "BREAKING CHANGE" notes, edits that remove from API definitions</li>
+        <li><b>Database migrations:</b> migration folders, <code>.sql</code> and schema files</li>
+        <li><b>Dependency changes:</b> lockfiles, manifests and bot bumps</li>
+        <li><b>Auth and security code, CI and Dockerfiles</b></li>
+        <li><b>Large diffs with no test files</b> (400+ changed lines)</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap"><p>Public repos only, default branch. Up to 25 merged PRs and 10 direct commits per run; window up to 31 days.</p></footer>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

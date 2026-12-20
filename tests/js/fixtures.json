@@ -1,0 +1,2621 @@
+{
+ "requests": [
+  {
+   "text": "What shipped in fastapi/fastapi in the last 7 days?",
+   "repo": "fastapi/fastapi",
+   "days": 7,
+   "clamped": false
+  },
+  {
+   "text": "vercel/next.js past 2 weeks",
+   "repo": "vercel/next.js",
+   "days": 14,
+   "clamped": false
+  },
+  {
+   "text": "https://github.com/pallets/flask last month",
+   "repo": "pallets/flask",
+   "days": 30,
+   "clamped": false
+  },
+  {
+   "text": "https://github.com/pallets/flask.git",
+   "repo": "pallets/flask",
+   "days": 7,
+   "clamped": false
+  },
+  {
+   "text": "notes for owner/repo-name, 3 days please",
+   "repo": "owner/repo-name",
+   "days": 3,
+   "clamped": false
+  },
+  {
+   "text": "repo: a-b/c_d.e last week",
+   "repo": "a-b/c_d.e",
+   "days": 7,
+   "clamped": false
+  },
+  {
+   "text": "hello",
+   "repo": null,
+   "days": 7,
+   "clamped": false
+  },
+  {
+   "text": "give me 2/3 of the notes",
+   "repo": null,
+   "days": 7,
+   "clamped": false
+  },
+  {
+   "text": "foo/bar last 400 days",
+   "repo": "foo/bar",
+   "days": 31,
+   "clamped": true
+  },
+  {
+   "text": "foo/bar last 0 days",
+   "repo": "foo/bar",
+   "days": 1,
+   "clamped": true
+  },
+  {
+   "text": "and/or x/y",
+   "repo": "x/y",
+   "days": 7,
+   "clamped": false
+  },
+  {
+   "text": "torvalds/linux past fortnight",
+   "repo": "torvalds/linux",
+   "days": 14,
+   "clamped": false
+  },
+  {
+   "text": "o/r last day",
+   "repo": "o/r",
+   "days": 1,
+   "clamped": false
+  },
+  {
+   "text": "o/r 5w",
+   "repo": "o/r",
+   "days": 31,
+   "clamped": true
+  },
+  {
+   "text": "o/r 2 months",
+   "repo": "o/r",
+   "days": 31,
+   "clamped": true
+  },
+  {
+   "text": "  ",
+   "repo": null,
+   "days": 7,
+   "clamped": false
+  },
+  {
+   "text": "1/2 3/4 a/b",
+   "repo": "a/b",
+   "days": 7,
+   "clamped": false
+  },
+  {
+   "text": "Check github.com/octo-org/octo.repo, last 10 days",
+   "repo": "octo-org/octo.repo",
+   "days": 10,
+   "clamped": false
+  },
+  {
+   "text": "x/y.git, please",
+   "repo": "x/y",
+   "days": 7,
+   "clamped": false
+  },
+  {
+   "text": "what about me/proj!",
+   "repo": "me/proj",
+   "days": 7,
+   "clamped": false
+  }
+ ],
+ "changes": [
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#0",
+    "title": "Update stuff",
+    "url": "u0",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "db/migrations/0042_add_col.py",
+      "additions": 20,
+      "deletions": 0,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "database migration (db/migrations/0042_add_col.py)"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#1",
+    "title": "Update stuff",
+    "url": "u1",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "prisma/schema.prisma",
+      "additions": 2,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "database migration (prisma/schema.prisma)"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#2",
+    "title": "Update stuff",
+    "url": "u2",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "sql/seed.sql",
+      "additions": 2,
+      "deletions": 1,
+      "status": "modified"
+     },
+     {
+      "path": "migrations/2.sql",
+      "additions": 1,
+      "deletions": 0,
+      "status": "modified"
+     },
+     {
+      "path": "alembic/v/3.py",
+      "additions": 1,
+      "deletions": 0,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "database migration (sql/seed.sql +2)"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#3",
+    "title": "Update stuff",
+    "url": "u3",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "package.json",
+      "additions": 1,
+      "deletions": 1,
+      "status": "modified"
+     },
+     {
+      "path": "package-lock.json",
+      "additions": 50,
+      "deletions": 40,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "dependency change (package-lock.json, package.json)"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#4",
+    "title": "Bump x from 1 to 2",
+    "url": "u4",
+    "author": "dependabot[bot]",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [
+    "dependency change"
+   ],
+   "classify": [
+    null,
+    "Bump x from 1 to 2"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#5",
+    "title": "Update stuff",
+    "url": "u5",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "src/auth/session.ts",
+      "additions": 5,
+      "deletions": 5,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "touches auth/security code (src/auth/session.ts)"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#6",
+    "title": "Update stuff",
+    "url": "u6",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "lib/oauth_client.py",
+      "additions": 5,
+      "deletions": 5,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "touches auth/security code (lib/oauth_client.py)"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#7",
+    "title": "Update stuff",
+    "url": "u7",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": ".github/workflows/release.yml",
+      "additions": 3,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "changes CI/build pipeline (.github/workflows/release.yml)"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#8",
+    "title": "Update stuff",
+    "url": "u8",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "src/author_list.py",
+      "additions": 5,
+      "deletions": 5,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#9",
+    "title": "feat(api)!: drop v1 endpoints",
+    "url": "u9",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [
+    "marked as a breaking change"
+   ],
+   "classify": [
+    "new",
+    "Drop v1 endpoints"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#10",
+    "title": "Update stuff",
+    "url": "u10",
+    "author": "alice",
+    "body": "BREAKING CHANGE: renamed option",
+    "labels": [],
+    "files": []
+   },
+   "assess": [
+    "marked as a breaking change"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#11",
+    "title": "Update stuff",
+    "url": "u11",
+    "author": "alice",
+    "body": "",
+    "labels": [
+     "breaking-change"
+    ],
+    "files": []
+   },
+   "assess": [
+    "marked as a breaking change"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#12",
+    "title": "Update stuff",
+    "url": "u12",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "api/openapi.yaml",
+      "additions": 2,
+      "deletions": 40,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "removes from API definition (api/openapi.yaml)"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#13",
+    "title": "Update stuff",
+    "url": "u13",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "schema.graphql",
+      "additions": 40,
+      "deletions": 2,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "changes API definition (schema.graphql)"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#14",
+    "title": "Update stuff",
+    "url": "u14",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "src/engine.py",
+      "additions": 450,
+      "deletions": 100,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "large change (550 lines) with no test files"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#15",
+    "title": "Update stuff",
+    "url": "u15",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "src/engine.py",
+      "additions": 450,
+      "deletions": 100,
+      "status": "modified"
+     },
+     {
+      "path": "tests/test_engine.py",
+      "additions": 30,
+      "deletions": 0,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#16",
+    "title": "Update stuff",
+    "url": "u16",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "docs/guide.md",
+      "additions": 900,
+      "deletions": 0,
+      "status": "modified"
+     },
+     {
+      "path": "yarn.lock",
+      "additions": 3000,
+      "deletions": 0,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "dependency change (yarn.lock)"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#17",
+    "title": "Update stuff",
+    "url": "u17",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "src/button.tsx",
+      "additions": 10,
+      "deletions": 2,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#18",
+    "title": "release: v8.4.4",
+    "url": "u18",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "package.json",
+      "additions": 1,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [],
+   "classify": [
+    null,
+    "V8.4.4"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#19",
+    "title": "chore: bump eslint",
+    "url": "u19",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "package.json",
+      "additions": 1,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "dependency change (package.json)"
+   ],
+   "classify": [
+    null,
+    "Bump eslint"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#20",
+    "title": "Update stuff",
+    "url": "u20",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "requirements-dev.txt",
+      "additions": 1,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "dependency change (requirements-dev.txt)"
+   ],
+   "classify": [
+    "improved",
+    "Update stuff"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#21",
+    "title": "Drop support for Python 3.10",
+    "url": "u21",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [
+    "possibly breaking (drops/removes support or behaviour)"
+   ],
+   "classify": [
+    "improved",
+    "Drop support for Python 3.10"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#22",
+    "title": "Rename the --out flag to --output",
+    "url": "u22",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [
+    "possibly breaking (drops/removes support or behaviour)"
+   ],
+   "classify": [
+    "improved",
+    "Rename the --out flag to --output"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#23",
+    "title": "Remove unused helper",
+    "url": "u23",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    "improved",
+    "Remove unused helper"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#24",
+    "title": "feat: dark mode (#12)",
+    "url": "u24",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    "new",
+    "Dark mode"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#25",
+    "title": "fix(ui): crash on save",
+    "url": "u25",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    "fixed",
+    "Crash on save"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#26",
+    "title": "Add CSV export",
+    "url": "u26",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    "new",
+    "Add CSV export"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#27",
+    "title": "Speed up search",
+    "url": "u27",
+    "author": "alice",
+    "body": "",
+    "labels": [
+     "bug"
+    ],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    "fixed",
+    "Speed up search"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#28",
+    "title": "chore: tidy",
+    "url": "u28",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    null,
+    "Tidy"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#29",
+    "title": "Make search faster",
+    "url": "u29",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    "improved",
+    "Make search faster"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#30",
+    "title": "✨ Include Pydantic skills (#16968)",
+    "url": "u30",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    "new",
+    "Include Pydantic skills"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#31",
+    "title": "🐛 Fix Depends with annotations",
+    "url": "u31",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    "fixed",
+    "Fix Depends with annotations"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#32",
+    "title": "🔖 Release version 0.168.3",
+    "url": "u32",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    null,
+    "Release version 0.168.3"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#33",
+    "title": "📝 Update release notes",
+    "url": "u33",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    null,
+    "Update release notes"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#34",
+    "title": "release: create-vite@9.4.1",
+    "url": "u34",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    null,
+    "Create-vite@9.4.1"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#35",
+    "title": "fix(deps): update all non-major dependencies",
+    "url": "u35",
+    "author": "renovate[bot]",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [
+    "dependency change"
+   ],
+   "classify": [
+    null,
+    "Update all non-major dependencies"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#36",
+    "title": "fix(deps): update all non-major dependencies",
+    "url": "u36",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    null,
+    "Update all non-major dependencies"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#37",
+    "title": "⬆️ Bump ruff from 0.1 to 0.2",
+    "url": "u37",
+    "author": "dependabot[bot]",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "requirements-tests.txt",
+      "additions": 1,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "dependency change (requirements-tests.txt)"
+   ],
+   "classify": [
+    null,
+    "Bump ruff from 0.1 to 0.2"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#38",
+    "title": "♻️ Refactor routing",
+    "url": "u38",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "fastapi/routing.py",
+      "additions": 300,
+      "deletions": 200,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "large change (500 lines) with no test files"
+   ],
+   "classify": [
+    null,
+    "Refactor routing"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#39",
+    "title": "docs: explain tokens",
+    "url": "u39",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "docs/en/tokens.md",
+      "additions": 20,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "touches auth/security code (docs/en/tokens.md)"
+   ],
+   "classify": [
+    "improved",
+    "Explain tokens"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#40",
+    "title": "Tweak README",
+    "url": "u40",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "README.md",
+      "additions": 2,
+      "deletions": 1,
+      "status": "modified"
+     },
+     {
+      "path": "docs/x.rst",
+      "additions": 1,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [],
+   "classify": [
+    "improved",
+    "Tweak README"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#41",
+    "title": "Resolve race in worker",
+    "url": "u41",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "src/worker.go",
+      "additions": 10,
+      "deletions": 3,
+      "status": "modified"
+     },
+     {
+      "path": "src/worker_test.go",
+      "additions": 5,
+      "deletions": 0,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [],
+   "classify": [
+    "fixed",
+    "Resolve race in worker"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#42",
+    "title": "Enable caching",
+    "url": "u42",
+    "author": "alice",
+    "body": "",
+    "labels": [
+     "security"
+    ],
+    "files": [
+     {
+      "path": "Dockerfile",
+      "additions": 2,
+      "deletions": 1,
+      "status": "modified"
+     },
+     {
+      "path": "src/Session/store.rb",
+      "additions": 1,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "touches auth/security code (src/Session/store.rb)",
+    "changes CI/build pipeline (Dockerfile)"
+   ],
+   "classify": [
+    "new",
+    "Enable caching"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#43",
+    "title": "Improve logout flow",
+    "url": "u43",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "app/controllers/LogoutController.php",
+      "additions": 2,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "touches auth/security code (app/controllers/LogoutController.php)"
+   ],
+   "classify": [
+    "improved",
+    "Improve logout flow"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#44",
+    "title": "feat(Deps): new thing",
+    "url": "u44",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    "new",
+    "New thing"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#45",
+    "title": "Update translations for fr",
+    "url": "u45",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    "improved",
+    "Update translations for fr"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#46",
+    "title": "Merge branch 'main' into dev",
+    "url": "u46",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    null,
+    "Merge branch 'main' into dev"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#47",
+    "title": "1.2.3",
+    "url": "u47",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    null,
+    "1.2.3"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#48",
+    "title": "Bump version to 2.0",
+    "url": "u48",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    null,
+    "Bump version to 2.0"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#49",
+    "title": "perf: faster startup",
+    "url": "u49",
+    "author": "alice",
+    "body": "",
+    "labels": [
+     "enhancement"
+    ],
+    "files": [
+     {
+      "path": "src/a.ts",
+      "additions": 1,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [],
+   "classify": [
+    "new",
+    "Faster startup"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#50",
+    "title": "Patch typo",
+    "url": "u50",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    "fixed",
+    "Patch typo"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#51",
+    "title": "refactor!: remove legacy API",
+    "url": "u51",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "proto/svc.proto",
+      "additions": 0,
+      "deletions": 10,
+      "status": "removed"
+     }
+    ]
+   },
+   "assess": [
+    "marked as a breaking change",
+    "removes from API definition (proto/svc.proto)"
+   ],
+   "classify": [
+    null,
+    "Remove legacy API"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#52",
+    "title": "🌐 Update translations for de (update-outdated)",
+    "url": "u52",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": []
+   },
+   "assess": [],
+   "classify": [
+    "improved",
+    "Update translations for de (update-outdated)"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#53",
+    "title": "deleted the deprecated endpoint",
+    "url": "u53",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "e2e/flow.spec.ts",
+      "additions": 1,
+      "deletions": 1,
+      "status": "modified"
+     },
+     {
+      "path": "src/big.ts",
+      "additions": 500,
+      "deletions": 0,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [
+    "possibly breaking (drops/removes support or behaviour)"
+   ],
+   "classify": [
+    "improved",
+    "Deleted the deprecated endpoint"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "changes": [
+    {
+     "kind": "pr",
+     "ref": "#0",
+     "title": "Update stuff",
+     "url": "u0",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "db/migrations/0042_add_col.py",
+       "additions": 20,
+       "deletions": 0,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#1",
+     "title": "Update stuff",
+     "url": "u1",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "prisma/schema.prisma",
+       "additions": 2,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#2",
+     "title": "Update stuff",
+     "url": "u2",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "sql/seed.sql",
+       "additions": 2,
+       "deletions": 1,
+       "status": "modified"
+      },
+      {
+       "path": "migrations/2.sql",
+       "additions": 1,
+       "deletions": 0,
+       "status": "modified"
+      },
+      {
+       "path": "alembic/v/3.py",
+       "additions": 1,
+       "deletions": 0,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#3",
+     "title": "Update stuff",
+     "url": "u3",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "package.json",
+       "additions": 1,
+       "deletions": 1,
+       "status": "modified"
+      },
+      {
+       "path": "package-lock.json",
+       "additions": 50,
+       "deletions": 40,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#4",
+     "title": "Bump x from 1 to 2",
+     "url": "u4",
+     "author": "dependabot[bot]",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#5",
+     "title": "Update stuff",
+     "url": "u5",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "src/auth/session.ts",
+       "additions": 5,
+       "deletions": 5,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#6",
+     "title": "Update stuff",
+     "url": "u6",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "lib/oauth_client.py",
+       "additions": 5,
+       "deletions": 5,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#7",
+     "title": "Update stuff",
+     "url": "u7",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": ".github/workflows/release.yml",
+       "additions": 3,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#8",
+     "title": "Update stuff",
+     "url": "u8",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "src/author_list.py",
+       "additions": 5,
+       "deletions": 5,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#9",
+     "title": "feat(api)!: drop v1 endpoints",
+     "url": "u9",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#10",
+     "title": "Update stuff",
+     "url": "u10",
+     "author": "alice",
+     "body": "BREAKING CHANGE: renamed option",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#11",
+     "title": "Update stuff",
+     "url": "u11",
+     "author": "alice",
+     "body": "",
+     "labels": [
+      "breaking-change"
+     ],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#12",
+     "title": "Update stuff",
+     "url": "u12",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "api/openapi.yaml",
+       "additions": 2,
+       "deletions": 40,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#13",
+     "title": "Update stuff",
+     "url": "u13",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "schema.graphql",
+       "additions": 40,
+       "deletions": 2,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#14",
+     "title": "Update stuff",
+     "url": "u14",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "src/engine.py",
+       "additions": 450,
+       "deletions": 100,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#15",
+     "title": "Update stuff",
+     "url": "u15",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "src/engine.py",
+       "additions": 450,
+       "deletions": 100,
+       "status": "modified"
+      },
+      {
+       "path": "tests/test_engine.py",
+       "additions": 30,
+       "deletions": 0,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#16",
+     "title": "Update stuff",
+     "url": "u16",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "docs/guide.md",
+       "additions": 900,
+       "deletions": 0,
+       "status": "modified"
+      },
+      {
+       "path": "yarn.lock",
+       "additions": 3000,
+       "deletions": 0,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#17",
+     "title": "Update stuff",
+     "url": "u17",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "src/button.tsx",
+       "additions": 10,
+       "deletions": 2,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#18",
+     "title": "release: v8.4.4",
+     "url": "u18",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "package.json",
+       "additions": 1,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#19",
+     "title": "chore: bump eslint",
+     "url": "u19",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "package.json",
+       "additions": 1,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#20",
+     "title": "Update stuff",
+     "url": "u20",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "requirements-dev.txt",
+       "additions": 1,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#21",
+     "title": "Drop support for Python 3.10",
+     "url": "u21",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#22",
+     "title": "Rename the --out flag to --output",
+     "url": "u22",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#23",
+     "title": "Remove unused helper",
+     "url": "u23",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#24",
+     "title": "feat: dark mode (#12)",
+     "url": "u24",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#25",
+     "title": "fix(ui): crash on save",
+     "url": "u25",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#26",
+     "title": "Add CSV export",
+     "url": "u26",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#27",
+     "title": "Speed up search",
+     "url": "u27",
+     "author": "alice",
+     "body": "",
+     "labels": [
+      "bug"
+     ],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#28",
+     "title": "chore: tidy",
+     "url": "u28",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#29",
+     "title": "Make search faster",
+     "url": "u29",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#30",
+     "title": "✨ Include Pydantic skills (#16968)",
+     "url": "u30",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#31",
+     "title": "🐛 Fix Depends with annotations",
+     "url": "u31",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#32",
+     "title": "🔖 Release version 0.168.3",
+     "url": "u32",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#33",
+     "title": "📝 Update release notes",
+     "url": "u33",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#34",
+     "title": "release: create-vite@9.4.1",
+     "url": "u34",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#35",
+     "title": "fix(deps): update all non-major dependencies",
+     "url": "u35",
+     "author": "renovate[bot]",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#36",
+     "title": "fix(deps): update all non-major dependencies",
+     "url": "u36",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#37",
+     "title": "⬆️ Bump ruff from 0.1 to 0.2",
+     "url": "u37",
+     "author": "dependabot[bot]",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "requirements-tests.txt",
+       "additions": 1,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#38",
+     "title": "♻️ Refactor routing",
+     "url": "u38",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "fastapi/routing.py",
+       "additions": 300,
+       "deletions": 200,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#39",
+     "title": "docs: explain tokens",
+     "url": "u39",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "docs/en/tokens.md",
+       "additions": 20,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#40",
+     "title": "Tweak README",
+     "url": "u40",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "README.md",
+       "additions": 2,
+       "deletions": 1,
+       "status": "modified"
+      },
+      {
+       "path": "docs/x.rst",
+       "additions": 1,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#41",
+     "title": "Resolve race in worker",
+     "url": "u41",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "src/worker.go",
+       "additions": 10,
+       "deletions": 3,
+       "status": "modified"
+      },
+      {
+       "path": "src/worker_test.go",
+       "additions": 5,
+       "deletions": 0,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#42",
+     "title": "Enable caching",
+     "url": "u42",
+     "author": "alice",
+     "body": "",
+     "labels": [
+      "security"
+     ],
+     "files": [
+      {
+       "path": "Dockerfile",
+       "additions": 2,
+       "deletions": 1,
+       "status": "modified"
+      },
+      {
+       "path": "src/Session/store.rb",
+       "additions": 1,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#43",
+     "title": "Improve logout flow",
+     "url": "u43",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "app/controllers/LogoutController.php",
+       "additions": 2,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#44",
+     "title": "feat(Deps): new thing",
+     "url": "u44",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#45",
+     "title": "Update translations for fr",
+     "url": "u45",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#46",
+     "title": "Merge branch 'main' into dev",
+     "url": "u46",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#47",
+     "title": "1.2.3",
+     "url": "u47",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#48",
+     "title": "Bump version to 2.0",
+     "url": "u48",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#49",
+     "title": "perf: faster startup",
+     "url": "u49",
+     "author": "alice",
+     "body": "",
+     "labels": [
+      "enhancement"
+     ],
+     "files": [
+      {
+       "path": "src/a.ts",
+       "additions": 1,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#50",
+     "title": "Patch typo",
+     "url": "u50",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#51",
+     "title": "refactor!: remove legacy API",
+     "url": "u51",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "proto/svc.proto",
+       "additions": 0,
+       "deletions": 10,
+       "status": "removed"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#52",
+     "title": "🌐 Update translations for de (update-outdated)",
+     "url": "u52",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#53",
+     "title": "deleted the deprecated endpoint",
+     "url": "u53",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "e2e/flow.spec.ts",
+       "additions": 1,
+       "deletions": 1,
+       "status": "modified"
+      },
+      {
+       "path": "src/big.ts",
+       "additions": 500,
+       "deletions": 0,
+       "status": "modified"
+      }
+     ]
+    }
+   ],
+   "notes": {
+    "new": [
+     "Drop v1 endpoints (#9)",
+     "Dark mode (#24)",
+     "Add CSV export (#26)",
+     "Include Pydantic skills (#30)",
+     "Enable caching (#42)",
+     "New thing (#44)",
+     "Faster startup (#49)"
+    ],
+    "improved": [
+     "Update stuff (17 changes: #0, #1, #2, #3, ...)",
+     "Drop support for Python 3.10 (#21)",
+     "Rename the --out flag to --output (#22)",
+     "Remove unused helper (#23)",
+     "Make search faster (#29)",
+     "Explain tokens (#39)",
+     "Tweak README (#40)",
+     "Improve logout flow (#43)",
+     "Update translations for fr (#45)",
+     "Update translations for de (update-outdated) (#52)",
+     "Deleted the deprecated endpoint (#53)"
+    ],
+    "fixed": [
+     "Crash on save (#25)",
+     "Speed up search (#27)",
+     "Fix Depends with annotations (#31)",
+     "Resolve race in worker (#41)",
+     "Patch typo (#50)"
+    ]
+   },
+   "risks": [
+    {
+     "ref": "#42",
+     "title": "Enable caching",
+     "url": "u42",
+     "reasons": [
+      "touches auth/security code (src/Session/store.rb)",
+      "changes CI/build pipeline (Dockerfile)"
+     ]
+    },
+    {
+     "ref": "#51",
+     "title": "refactor!: remove legacy API",
+     "url": "u51",
+     "reasons": [
+      "marked as a breaking change",
+      "removes from API definition (proto/svc.proto)"
+     ]
+    },
+    {
+     "ref": "#0",
+     "title": "Update stuff",
+     "url": "u0",
+     "reasons": [
+      "database migration (db/migrations/0042_add_col.py)"
+     ]
+    },
+    {
+     "ref": "#1",
+     "title": "Update stuff",
+     "url": "u1",
+     "reasons": [
+      "database migration (prisma/schema.prisma)"
+     ]
+    },
+    {
+     "ref": "#2",
+     "title": "Update stuff",
+     "url": "u2",
+     "reasons": [
+      "database migration (sql/seed.sql +2)"
+     ]
+    },
+    {
+     "ref": "#3",
+     "title": "Update stuff",
+     "url": "u3",
+     "reasons": [
+      "dependency change (package-lock.json, package.json)"
+     ]
+    },
+    {
+     "ref": "#4",
+     "title": "Bump x from 1 to 2",
+     "url": "u4",
+     "reasons": [
+      "dependency change"
+     ]
+    },
+    {
+     "ref": "#5",
+     "title": "Update stuff",
+     "url": "u5",
+     "reasons": [
+      "touches auth/security code (src/auth/session.ts)"
+     ]
+    },
+    {
+     "ref": "#6",
+     "title": "Update stuff",
+     "url": "u6",
+     "reasons": [
+      "touches auth/security code (lib/oauth_client.py)"
+     ]
+    },
+    {
+     "ref": "#7",
+     "title": "Update stuff",
+     "url": "u7",
+     "reasons": [
+      "changes CI/build pipeline (.github/workflows/release.yml)"
+     ]
+    },
+    {
+     "ref": "#9",
+     "title": "feat(api)!: drop v1 endpoints",
+     "url": "u9",
+     "reasons": [
+      "marked as a breaking change"
+     ]
+    },
+    {
+     "ref": "#10",
+     "title": "Update stuff",
+     "url": "u10",
+     "reasons": [
+      "marked as a breaking change"
+     ]
+    },
+    {
+     "ref": "#11",
+     "title": "Update stuff",
+     "url": "u11",
+     "reasons": [
+      "marked as a breaking change"
+     ]
+    },
+    {
+     "ref": "#12",
+     "title": "Update stuff",
+     "url": "u12",
+     "reasons": [
+      "removes from API definition (api/openapi.yaml)"
+     ]
+    },
+    {
+     "ref": "#13",
+     "title": "Update stuff",
+     "url": "u13",
+     "reasons": [
+      "changes API definition (schema.graphql)"
+     ]
+    },
+    {
+     "ref": "#14",
+     "title": "Update stuff",
+     "url": "u14",
+     "reasons": [
+      "large change (550 lines) with no test files"
+     ]
+    },
+    {
+     "ref": "#16",
+     "title": "Update stuff",
+     "url": "u16",
+     "reasons": [
+      "dependency change (yarn.lock)"
+     ]
+    },
+    {
+     "ref": "#19",
+     "title": "chore: bump eslint",
+     "url": "u19",
+     "reasons": [
+      "dependency change (package.json)"
+     ]
+    },
+    {
+     "ref": "#20",
+     "title": "Update stuff",
+     "url": "u20",
+     "reasons": [
+      "dependency change (requirements-dev.txt)"
+     ]
+    },
+    {
+     "ref": "#21",
+     "title": "Drop support for Python 3.10",
+     "url": "u21",
+     "reasons": [
+      "possibly breaking (drops/removes support or behaviour)"
+     ]
+    },
+    {
+     "ref": "#22",
+     "title": "Rename the --out flag to --output",
+     "url": "u22",
+     "reasons": [
+      "possibly breaking (drops/removes support or behaviour)"
+     ]
+    },
+    {
+     "ref": "#35",
+     "title": "fix(deps): update all non-major dependencies",
+     "url": "u35",
+     "reasons": [
+      "dependency change"
+     ]
+    },
+    {
+     "ref": "#37",
+     "title": "⬆️ Bump ruff from 0.1 to 0.2",
+     "url": "u37",
+     "reasons": [
+      "dependency change (requirements-tests.txt)"
+     ]
+    },
+    {
+     "ref": "#38",
+     "title": "♻️ Refactor routing",
+     "url": "u38",
+     "reasons": [
+      "large change (500 lines) with no test files"
+     ]
+    },
+    {
+     "ref": "#39",
+     "title": "docs: explain tokens",
+     "url": "u39",
+     "reasons": [
+      "touches auth/security code (docs/en/tokens.md)"
+     ]
+    },
+    {
+     "ref": "#43",
+     "title": "Improve logout flow",
+     "url": "u43",
+     "reasons": [
+      "touches auth/security code (app/controllers/LogoutController.php)"
+     ]
+    },
+    {
+     "ref": "#53",
+     "title": "deleted the deprecated endpoint",
+     "url": "u53",
+     "reasons": [
+      "possibly breaking (drops/removes support or behaviour)"
+     ]
+    }
+   ],
+   "markdown": "## Release notes: `o/r` (last 7 days)\n\n### New\n- Drop v1 endpoints (#9)\n- Dark mode (#24)\n- Add CSV export (#26)\n- Include Pydantic skills (#30)\n- Enable caching (#42)\n- New thing (#44)\n- Faster startup (#49)\n\n### Improved\n- Update stuff (17 changes: #0, #1, #2, #3, ...)\n- Drop support for Python 3.10 (#21)\n- Rename the --out flag to --output (#22)\n- Remove unused helper (#23)\n- Make search faster (#29)\n- Explain tokens (#39)\n- Tweak README (#40)\n- Improve logout flow (#43)\n- Update translations for fr (#45)\n- Update translations for de (update-outdated) (#52)\n- Deleted the deprecated endpoint (#53)\n\n### Fixed\n- Crash on save (#25)\n- Speed up search (#27)\n- Fix Depends with annotations (#31)\n- Resolve race in worker (#41)\n- Patch typo (#50)\n\n## Risky changes (for reviewers)\n- [#42](u42) Enable caching: touches auth/security code (src/Session/store.rb); changes CI/build pipeline (Dockerfile)\n- [#51](u51) refactor!: remove legacy API: marked as a breaking change; removes from API definition (proto/svc.proto)\n- [#0](u0) Update stuff: database migration (db/migrations/0042_add_col.py)\n- [#1](u1) Update stuff: database migration (prisma/schema.prisma)\n- [#2](u2) Update stuff: database migration (sql/seed.sql +2)\n- [#3](u3) Update stuff: dependency change (package-lock.json, package.json)\n- [#4](u4) Bump x from 1 to 2: dependency change\n- [#5](u5) Update stuff: touches auth/security code (src/auth/session.ts)\n- ...and 19 more\n\n_54 changes scanned, grouped from PR titles, 0.0s._\n_Note: a caveat_"
+  },
+  {
+   "changes": [
+    {
+     "kind": "pr",
+     "ref": "#100",
+     "title": "🌐 Update translations for fr (update-outdated)",
+     "url": "u100",
+     "author": "a",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#101",
+     "title": "🌐 Update translations for de (update-outdated)",
+     "url": "u101",
+     "author": "a",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#102",
+     "title": "🌐 Update translations for es (update-outdated)",
+     "url": "u102",
+     "author": "a",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#103",
+     "title": "🌐 Update translations for ja (update-outdated)",
+     "url": "u103",
+     "author": "a",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#104",
+     "title": "🌐 Update translations for ko (update-outdated)",
+     "url": "u104",
+     "author": "a",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#105",
+     "title": "🌐 Update translations for zh (update-outdated)",
+     "url": "u105",
+     "author": "a",
+     "body": "",
+     "labels": [],
+     "files": []
+    },
+    {
+     "kind": "pr",
+     "ref": "#0",
+     "title": "Update stuff",
+     "url": "u0",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "db/migrations/0042_add_col.py",
+       "additions": 20,
+       "deletions": 0,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#1",
+     "title": "Update stuff",
+     "url": "u1",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "prisma/schema.prisma",
+       "additions": 2,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#2",
+     "title": "Update stuff",
+     "url": "u2",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "sql/seed.sql",
+       "additions": 2,
+       "deletions": 1,
+       "status": "modified"
+      },
+      {
+       "path": "migrations/2.sql",
+       "additions": 1,
+       "deletions": 0,
+       "status": "modified"
+      },
+      {
+       "path": "alembic/v/3.py",
+       "additions": 1,
+       "deletions": 0,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#3",
+     "title": "Update stuff",
+     "url": "u3",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "package.json",
+       "additions": 1,
+       "deletions": 1,
+       "status": "modified"
+      },
+      {
+       "path": "package-lock.json",
+       "additions": 50,
+       "deletions": 40,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#4",
+     "title": "Bump x from 1 to 2",
+     "url": "u4",
+     "author": "dependabot[bot]",
+     "body": "",
+     "labels": [],
+     "files": []
+    }
+   ],
+   "notes": {
+    "new": [],
+    "improved": [
+     "Update translations (6 changes: #100, #101, #102, #103, ...)",
+     "Update stuff (4 changes: #0, #1, #2, #3)"
+    ],
+    "fixed": []
+   },
+   "risks": [
+    {
+     "ref": "#0",
+     "title": "Update stuff",
+     "url": "u0",
+     "reasons": [
+      "database migration (db/migrations/0042_add_col.py)"
+     ]
+    },
+    {
+     "ref": "#1",
+     "title": "Update stuff",
+     "url": "u1",
+     "reasons": [
+      "database migration (prisma/schema.prisma)"
+     ]
+    },
+    {
+     "ref": "#2",
+     "title": "Update stuff",
+     "url": "u2",
+     "reasons": [
+      "database migration (sql/seed.sql +2)"
+     ]
+    },
+    {
+     "ref": "#3",
+     "title": "Update stuff",
+     "url": "u3",
+     "reasons": [
+      "dependency change (package-lock.json, package.json)"
+     ]
+    },
+    {
+     "ref": "#4",
+     "title": "Bump x from 1 to 2",
+     "url": "u4",
+     "reasons": [
+      "dependency change"
+     ]
+    }
+   ],
+   "markdown": "## Release notes: `o/r` (last 7 days)\n\n### Improved\n- Update translations (6 changes: #100, #101, #102, #103, ...)\n- Update stuff (4 changes: #0, #1, #2, #3)\n\n## Risky changes (for reviewers)\n- [#0](u0) Update stuff: database migration (db/migrations/0042_add_col.py)\n- [#1](u1) Update stuff: database migration (prisma/schema.prisma)\n- [#2](u2) Update stuff: database migration (sql/seed.sql +2)\n- [#3](u3) Update stuff: dependency change (package-lock.json, package.json)\n- [#4](u4) Bump x from 1 to 2: dependency change\n\n_11 changes scanned, grouped from PR titles, 0.0s._\n_Note: a caveat_"
+  },
+  {
+   "changes": [],
+   "notes": {
+    "new": [],
+    "improved": [],
+    "fixed": []
+   },
+   "risks": [],
+   "markdown": "## Release notes: `o/r` (last 7 days)\n\nNothing was merged or committed to the default branch in this window.\n\n_0 changes scanned, grouped from PR titles, 0.0s._\n_Note: a caveat_"
+  }
+ ]
+}

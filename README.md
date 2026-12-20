@@ -9,6 +9,11 @@ Built for Merry Shipmas (Fetch.ai "Hire Your Next Agent"; Nebius "Run on Open Mo
 
 **Demo request:** `What shipped in fastapi/fastapi in the last 7 days?`
 
+**Try it without an account:** the page in [`docs/`](docs/) (served by GitHub Pages) shows a real run and lets anyone run
+Shipnotes' rule path on any public repo straight from their browser: same GitHub requests, same risk rules,
+notes grouped from titles (the ASI:One agent adds the model-written notes). `docs/assets/shipnotes.js` is a 1:1 port of
+`request.py`/`risk.py`; `node --test tests/js/` checks it against the Python answers in `tests/js/fixtures.json`.
+
 ## How a request flows
 
 ```
@@ -59,6 +64,10 @@ python scripts/check_llm.py                            # verify key, model, late
 python -m shipnotes.cli "fastapi/fastapi last 7 days"  # one job, no agent, prints timing
 AGENT_MAILBOX=false python scripts/chat_smoke.py       # chat protocol round trip, in-process
 python agent.py                                        # the real agent (mailbox mode)
+node --test tests/js/parity.test.mjs                   # guest page rules == Python rules
+PYTHONPATH=. python tests/js/make_fixtures.py          # refresh fixtures after changing risk.py/request.py
+PYTHONPATH=. python scripts/build_guest_sample.py      # refresh the example on the guest page
+python -m http.server -d docs 8000                     # preview the guest page at localhost:8000
 ```
 
 `python agent.py` prints the agent address and an **Agent inspector** link. Open it and connect the agent's mailbox on Agentverse; then ASI:One can reach it even though it runs on your machine.

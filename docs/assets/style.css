@@ -1,0 +1,55 @@
+:root {
+  --bg: #f6f3ee; --ink: #1d2330; --muted: #5d6474; --card: #fff; --line: #e4ddd2;
+  --accent: #b3261e; --accent-ink: #fff; --green: #1f7a4d; --blue: #2457a6; --amber: #9a5b00;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+.hero { padding: 40px 20px 12px; }
+.kicker { margin: 0; color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .02em; }
+h1 { font-size: 44px; line-height: 1.1; margin: 6px 0 8px; letter-spacing: -.02em; }
+.lede { font-size: 20px; color: var(--muted); max-width: 680px; margin: 0 0 14px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.badges li { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 3px 12px; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin: 18px 0; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h2 { font-size: 21px; margin: 0 0 8px; }
+.ask-line { margin: 0 0 12px; color: var(--muted); }
+.split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 18px; }
+@media (max-width: 760px) { .split { grid-template-columns: 1fr; } h1 { font-size: 36px; } }
+.input { background: #faf8f4; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.input summary { cursor: pointer; font-weight: 600; }
+.commits { padding-left: 18px; margin: 8px 0 0; }
+.commits li { margin: 4px 0; }
+.output h3.rn-title { font-size: 17px; margin: 0 0 6px; }
+.output h3 span { color: var(--muted); font-weight: 400; font-size: 14px; }
+.output h4 { margin: 12px 0 4px; font-size: 15px; }
+.output ul { margin: 0; padding-left: 20px; }
+.output li { margin: 3px 0; }
+.tag { display: inline-block; border-radius: 6px; padding: 1px 8px; font-size: 13px; color: #fff; }
+.tag-new { background: var(--green); } .tag-imp { background: var(--blue); } .tag-fix { background: var(--amber); }
+.risk-h { border-top: 1px dashed var(--line); padding-top: 10px; }
+.risks li { margin: 6px 0; }
+.why span { display: inline-block; margin: 2px 6px 0 0; font-size: 13px; background: #fdeceb; color: var(--accent); border-radius: 6px; padding: 0 7px; }
+.foot { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.muted { color: var(--muted); }
+.err { color: var(--accent); }
+code { font-family: var(--mono); font-size: .92em; background: #f1ede6; padding: 0 4px; border-radius: 4px; }
+form { display: flex; gap: 10px; flex-wrap: wrap; }
+input { flex: 1 1 280px; font: inherit; padding: 10px 12px; border: 1px solid #cfc6b8; border-radius: 10px; font-family: var(--mono); }
+button, .btn { font: inherit; border: 0; border-radius: 10px; padding: 10px 16px; background: var(--accent); color: var(--accent-ink); cursor: pointer; text-decoration: none; display: inline-block; }
+button:disabled { opacity: .6; cursor: progress; }
+button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 4px 10px; font-size: 13px; }
+.chips { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.chips button { background: #f1ede6; color: var(--ink); padding: 4px 10px; font-size: 14px; margin: 2px 4px 2px 0; }
+.fine { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.status { color: var(--muted); margin: 12px 0 6px; min-height: 1em; }
+#live .output { border-top: 1px solid var(--line); padding-top: 12px; }
+.ask-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.links a:not(.btn) { color: var(--blue); }
+.how { padding: 4px 2px; }
+.how ul { padding-left: 20px; }
+footer p { color: var(--muted); font-size: 13px; padding-bottom: 32px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
