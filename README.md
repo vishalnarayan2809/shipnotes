@@ -5,7 +5,7 @@ A Fetch.ai uAgent you talk to on ASI:One. Name a public GitHub repo and a time w
 1. **Release notes for end users**, grouped as New / Improved / Fixed
 2. **Risky changes for reviewers**: breaking API changes, migrations, dependency bumps, auth/security files, CI changes, large diffs without tests
 
-Built for Merry Shipmas (Fetch.ai "Hire Your Next Agent", Nebius "Run on Open Models").
+Built for Merry Shipmas (Fetch.ai "Hire Your Next Agent"; Nebius "Run on Open Models" when run with a Nebius key).
 
 **Demo request:** `What shipped in fastapi/fastapi in the last 7 days?`
 
@@ -21,7 +21,7 @@ agent.py ── ack ──► user
 shipnotes/request.py   "fastapi/fastapi last 7 days" -> ("fastapi/fastapi", 7)
 shipnotes/github.py    2 list calls in parallel, then ≤30 file-list calls in parallel   (~1-4 s)
 shipnotes/risk.py      path/title rules -> risk list + fallback notes               (<10 ms)
-shipnotes/llm.py       1 call to an open model on Nebius, JSON out, hard deadline  (budget: rest of 17 s)
+shipnotes/llm.py       1 call to an open model (Groq/Nebius), JSON out, hard deadline  (budget: rest of 17 s)
 shipnotes/service.py   merge, cache 10 min, render markdown
    │ ChatMessage(text + end-session)
    ▼
@@ -44,16 +44,18 @@ set -a; source .env; set +a
 | Variable | Needed | What it is |
 |---|---|---|
 | `AGENT_SEED` | yes | Secret phrase that fixes the agent's address. Same seed = same address. |
-| `NEBIUS_API_KEY` | for model notes | Nebius API key. Without it, notes come from PR titles. |
-| `NEBIUS_MODEL` | no | Open-weight model ID. Run `scripts/check_nebius.py` to list options. |
-| `NEBIUS_BASE_URL` | no | Defaults to `https://api.studio.nebius.com/v1/`. |
+| `GROQ_API_KEY` | for model notes | Groq key (free tier, open-weight models). From console.groq.com. |
+| `NEBIUS_API_KEY` | for the Nebius Power-Up | Nebius Token Factory key. Used if it's the only key, or with `LLM_PROVIDER="nebius"`. |
+| `LLM_PROVIDER` / `LLM_MODEL` / `LLM_BASE_URL` | no | Overrides. Run `scripts/check_llm.py` to list models. |
+
+With no LLM key at all, notes are grouped from PR titles; the risk list is the same either way.
 | `GITHUB_TOKEN` | recommended | Without one GitHub allows 60 requests/hour per IP (about 3-5 jobs). Fine-grained token with public-repo read-only access is enough. |
 
 ## Run
 
 ```bash
 pytest -q                                              # unit tests (expect 31 passed)
-python scripts/check_nebius.py                         # verify key, model, latency
+python scripts/check_llm.py                            # verify key, model, latency
 python -m shipnotes.cli "fastapi/fastapi last 7 days"  # one job, no agent, prints timing
 AGENT_MAILBOX=false python scripts/chat_smoke.py       # chat protocol round trip, in-process
 python agent.py                                        # the real agent (mailbox mode)

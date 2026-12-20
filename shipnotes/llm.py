@@ -1,4 +1,4 @@
-"""One call to an open-weight model on Nebius (OpenAI-compatible API) that writes both sections."""
+"""One call to an open-weight model (Groq or Nebius, both OpenAI-compatible) that writes both sections."""
 from __future__ import annotations
 
 import json
@@ -9,9 +9,12 @@ from openai import AsyncOpenAI
 
 from .models import Change, Risk
 
-# Defaults are overridable via env; confirm both against your Nebius console before the demo.
-DEFAULT_BASE_URL = "https://api.studio.nebius.com/v1/"
-DEFAULT_MODEL = "meta-llama/Llama-3.3-70B-Instruct"
+# provider -> (base URL, default open-weight model, API key env var, display name)
+# Defaults are overridable via LLM_BASE_URL / LLM_MODEL; confirm them in the provider's console.
+PROVIDERS = {
+    "groq": ("https://api.groq.com/openai/v1", "llama-3.3-70b-versatile", "GROQ_API_KEY", "Groq"),
+    "nebius": ("https://api.studio.nebius.com/v1/", "meta-llama/Llama-3.3-70B-Instruct", "NEBIUS_API_KEY", "Nebius"),
+}
 
 SYSTEM = """You write release notes for END USERS of a software project, and a short risk list for code REVIEWERS.
 You get a JSON list of changes (merged PRs or commits) with titles, labels, a body excerpt and changed files.
@@ -36,18 +39,45 @@ class LLMError(Exception):
     pass
 
 
+def provider() -> str | None:
+    """LLM_PROVIDER if set, else the first provider whose API key is present (Groq first)."""
+    chosen = (os.environ.get("LLM_PROVIDER") or "").strip().lower()
+    if chosen:
+        return chosen if chosen in PROVIDERS else None
+    for name, (_, _, key_env, _) in PROVIDERS.items():
+        if os.environ.get(key_env):
+            return name
+    return None
+
+
 def configured() -> bool:
-    return bool(os.environ.get("NEBIUS_API_KEY"))
+    p = provider()
+    return bool(p and os.environ.get(PROVIDERS[p][2]))
+
+
+def _env(name: str, legacy: str, default: str) -> str:
+    return os.environ.get(name) or os.environ.get(legacy) or default
 
 
 def model_name() -> str:
-    return os.environ.get("NEBIUS_MODEL", DEFAULT_MODEL)
+    p = provider() or "groq"
+    return _env("LLM_MODEL", f"{p.upper()}_MODEL", PROVIDERS[p][1])
+
+
+def base_url() -> str:
+    p = provider() or "groq"
+    return _env("LLM_BASE_URL", f"{p.upper()}_BASE_URL", PROVIDERS[p][0])
+
+
+def provider_label() -> str:
+    p = provider()
+    return PROVIDERS[p][3] if p else "no model"
 
 
 def _client(timeout: float) -> AsyncOpenAI:
     return AsyncOpenAI(
-        base_url=os.environ.get("NEBIUS_BASE_URL", DEFAULT_BASE_URL),
-        api_key=os.environ["NEBIUS_API_KEY"],
+        base_url=base_url(),
+        api_key=os.environ[PROVIDERS[provider()][2]],
         timeout=timeout,
         max_retries=0,
     )
@@ -98,7 +128,7 @@ def parse_output(text: str) -> dict:
 async def write_notes(changes: list[Change], risks: list[Risk], repo: str, days: int,
                       timeout: float) -> dict:
     if not configured():
-        raise LLMError("NEBIUS_API_KEY not set")
+        raise LLMError("no LLM API key set (GROQ_API_KEY or NEBIUS_API_KEY)")
     client = _client(timeout)
     user = f"Repository: {repo}\nWindow: last {days} days\n\n{build_payload(changes, risks)}"
     try:

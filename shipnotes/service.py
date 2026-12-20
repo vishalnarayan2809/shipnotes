@@ -132,7 +132,7 @@ def render(report: Report) -> str:
         else:
             lines.append("- Nothing flagged (no migrations, dependency bumps, auth files or big untested diffs).")
     lines.append("")
-    src = f"written by `{llm.model_name()}` on Nebius" if r.used_llm else "grouped from PR titles"
+    src = f"written by `{llm.model_name()}` on {llm.provider_label()}" if r.used_llm else "grouped from PR titles"
     lines.append(f"_{r.change_count} changes scanned, {src}, {r.timings.get('total', 0):.1f}s._")
     for n in r.notes:
         lines.append(f"_Note: {n}_")

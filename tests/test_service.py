@@ -44,3 +44,18 @@ async def test_answer_falls_back_when_model_fails(monkeypatch):
     out = await service.answer("o/r")
     assert "### Fixed" in out and "Login loop (#5)" in out
     assert "auth/security" in out and "slow or unavailable" in out
+
+
+def test_provider_selection(monkeypatch):
+    for k in ("LLM_PROVIDER", "LLM_MODEL", "LLM_BASE_URL", "GROQ_API_KEY", "NEBIUS_API_KEY",
+              "NEBIUS_MODEL", "GROQ_MODEL"):
+        monkeypatch.delenv(k, raising=False)
+    assert not llm.configured() and llm.provider_label() == "no model"
+    monkeypatch.setenv("NEBIUS_API_KEY", "x")
+    assert llm.provider() == "nebius" and "nebius" in llm.base_url()
+    monkeypatch.setenv("GROQ_API_KEY", "y")
+    assert llm.provider() == "groq" and llm.model_name() == "llama-3.3-70b-versatile"
+    monkeypatch.setenv("LLM_PROVIDER", "nebius")
+    assert llm.provider() == "nebius" and llm.model_name() == "meta-llama/Llama-3.3-70B-Instruct"
+    monkeypatch.setenv("LLM_MODEL", "custom/model")
+    assert llm.model_name() == "custom/model"

@@ -17,7 +17,7 @@ Default window is 7 days, maximum 31.
 ## How it works
 
 - GitHub public REST API (merged PRs, files changed, direct commits), fetched concurrently and capped so replies arrive in well under 20 seconds.
-- One call to an open-weight model on Nebius writes the notes; deterministic file-path rules always produce the risk list, so it still works if the model is slow.
+- One call to an open-weight model writes the notes; deterministic file-path rules always produce the risk list, so it still works if the model is slow.
 - Results are cached for 10 minutes per repo and window.
 
 Public repos only. No sign-in needed.
