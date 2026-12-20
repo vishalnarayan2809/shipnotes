@@ -38,6 +38,7 @@ agent = Agent(
     description="Release notes (New / Improved / Fixed) and a risky-changes list for any public GitHub repo.",
     publish_agent_details=True,
     handle_messages_concurrently=True,
+    enable_agent_inspector=os.environ.get("AGENT_INSPECTOR", "true").lower() != "false",
 )
 
 chat = Protocol(spec=chat_protocol_spec)
