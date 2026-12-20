@@ -181,10 +181,33 @@ def classify(change: Change) -> tuple[str | None, str]:
     return "improved", title
 
 
+_GROUP_KEY = re.compile(r"^(.{6,}?)\s+(?:for|in|of)\s+\S", re.I)
+GROUP_MIN = 3
+
+
 def heuristic_notes(changes: list[Change]) -> dict[str, list[str]]:
-    out: dict[str, list[str]] = {"new": [], "improved": [], "fixed": []}
+    """Fallback notes. Runs of near-identical titles ("Update translations for X") collapse into one line."""
+    grouped: dict[str, list[tuple[str, str, str]]] = {"new": [], "improved": [], "fixed": []}
     for c in changes:
         section, title = classify(c)
         if section:
-            out[section].append(f"{title} ({c.ref})")
+            m = _GROUP_KEY.match(title)
+            grouped[section].append((m.group(1) if m else title, title, c.ref))
+    out: dict[str, list[str]] = {}
+    for section, items in grouped.items():
+        counts: dict[str, int] = {}
+        for key, _, _ in items:
+            counts[key] = counts.get(key, 0) + 1
+        lines, done = [], set()
+        for key, title, ref in items:
+            if counts[key] >= GROUP_MIN:
+                if key in done:
+                    continue
+                refs = [r for k, _, r in items if k == key]
+                shown = ", ".join(refs[:4]) + (", ..." if len(refs) > 4 else "")
+                lines.append(f"{key} ({len(refs)} changes: {shown})")
+                done.add(key)
+            else:
+                lines.append(f"{title} ({ref})")
+        out[section] = lines
     return out

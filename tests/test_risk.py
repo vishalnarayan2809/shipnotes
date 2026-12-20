@@ -98,3 +98,11 @@ def test_gitmoji_and_noise():
     assert classify(ch(title="release: v8.4.4"))[0] is None
     assert classify(ch(title="release: create-vite@9.4.1"))[0] is None
     assert classify(ch(title="fix(deps): update all non-major dependencies"))[0] is None
+
+
+def test_heuristic_notes_collapses_repeats():
+    titles = [f"🌐 Update translations for {l} (update-outdated)" for l in ("fr", "de", "es", "ja")]
+    cs = [ch(title=t, ref=f"#{i}") for i, t in enumerate(titles)] + [ch(title="Add translations guide", ref="#9")]
+    out = heuristic_notes(cs)
+    assert out["improved"] == ["Update translations (4 changes: #0, #1, #2, #3)"]
+    assert out["new"] == ["Add translations guide (#9)"]
