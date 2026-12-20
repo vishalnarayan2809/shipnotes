@@ -32,8 +32,10 @@ If the model is slow, errors, or returns bad JSON, the reply uses the rule-based
 
 ## Setup
 
+Needs **Python 3.10+** (uAgents requires it; tested on 3.13). macOS ships 3.9, so install a newer one first, e.g. `brew install python@3.12`.
+
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 cp .env.example .env    # fill it in
 set -a; source .env; set +a
