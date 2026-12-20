@@ -26,6 +26,9 @@ Return ONLY a JSON object with this shape:
 
 Rules for release notes:
 - Plain language a user understands; describe the benefit, not the code. One short sentence each.
+- Never copy a PR or commit title. Rewrite it as what changed for the person using the software.
+  Title "Add CSV export for reports" -> "You can now export reports as CSV files (#123)".
+  Title "Cap search timeout at 5s; fix lint" -> "Search now stops after 5 seconds instead of hanging (#124)".
 - End every item with the change ref in parentheses, e.g. "(#123)". You may merge related changes: "(#12, #15)".
 - Leave out internal-only work (CI, refactors with no user effect, test-only, dependency bot bumps, typo fixes in code comments).
 - Never invent features that aren't in the input.

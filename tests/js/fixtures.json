@@ -337,7 +337,7 @@
     "changes CI/build pipeline (.github/workflows/release.yml)"
    ],
    "classify": [
-    "improved",
+    null,
     "Update stuff"
    ]
   },
@@ -1319,8 +1319,140 @@
    "change": {
     "kind": "pr",
     "ref": "#53",
-    "title": "deleted the deprecated endpoint",
+    "title": "Add shipping checklist",
     "url": "u53",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "CHECKLIST.md",
+      "additions": 29,
+      "deletions": 0,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [],
+   "classify": [
+    null,
+    "Add shipping checklist"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#54",
+    "title": "Make pytest find the package",
+    "url": "u54",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "pytest.ini",
+      "additions": 2,
+      "deletions": 0,
+      "status": "modified"
+     },
+     {
+      "path": "README.md",
+      "additions": 1,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [],
+   "classify": [
+    null,
+    "Make pytest find the package"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#55",
+    "title": "Document setup",
+    "url": "u55",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "README.md",
+      "additions": 4,
+      "deletions": 1,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [],
+   "classify": [
+    "improved",
+    "Document setup"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#56",
+    "title": "Add export",
+    "url": "u56",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "src/export.py",
+      "additions": 40,
+      "deletions": 0,
+      "status": "modified"
+     },
+     {
+      "path": "tests/test_export.py",
+      "additions": 9,
+      "deletions": 0,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [],
+   "classify": [
+    "new",
+    "Add export"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#57",
+    "title": "Default Groq model to gpt-oss-120b; clean check errors",
+    "url": "u57",
+    "author": "alice",
+    "body": "",
+    "labels": [],
+    "files": [
+     {
+      "path": "shipnotes/llm.py",
+      "additions": 5,
+      "deletions": 2,
+      "status": "modified"
+     }
+    ]
+   },
+   "assess": [],
+   "classify": [
+    "improved",
+    "Default Groq model to gpt-oss-120b; clean check errors"
+   ]
+  },
+  {
+   "change": {
+    "kind": "pr",
+    "ref": "#58",
+    "title": "deleted the deprecated endpoint",
+    "url": "u58",
     "author": "alice",
     "body": "",
     "labels": [],
@@ -2122,8 +2254,105 @@
     {
      "kind": "pr",
      "ref": "#53",
-     "title": "deleted the deprecated endpoint",
+     "title": "Add shipping checklist",
      "url": "u53",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "CHECKLIST.md",
+       "additions": 29,
+       "deletions": 0,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#54",
+     "title": "Make pytest find the package",
+     "url": "u54",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "pytest.ini",
+       "additions": 2,
+       "deletions": 0,
+       "status": "modified"
+      },
+      {
+       "path": "README.md",
+       "additions": 1,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#55",
+     "title": "Document setup",
+     "url": "u55",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "README.md",
+       "additions": 4,
+       "deletions": 1,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#56",
+     "title": "Add export",
+     "url": "u56",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "src/export.py",
+       "additions": 40,
+       "deletions": 0,
+       "status": "modified"
+      },
+      {
+       "path": "tests/test_export.py",
+       "additions": 9,
+       "deletions": 0,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#57",
+     "title": "Default Groq model to gpt-oss-120b; clean check errors",
+     "url": "u57",
+     "author": "alice",
+     "body": "",
+     "labels": [],
+     "files": [
+      {
+       "path": "shipnotes/llm.py",
+       "additions": 5,
+       "deletions": 2,
+       "status": "modified"
+      }
+     ]
+    },
+    {
+     "kind": "pr",
+     "ref": "#58",
+     "title": "deleted the deprecated endpoint",
+     "url": "u58",
      "author": "alice",
      "body": "",
      "labels": [],
@@ -2145,33 +2374,36 @@
    ],
    "notes": {
     "new": [
-     "Drop v1 endpoints (#9)",
-     "Dark mode (#24)",
-     "Add CSV export (#26)",
-     "Include Pydantic skills (#30)",
-     "Enable caching (#42)",
-     "New thing (#44)",
-     "Faster startup (#49)"
+     "Dropped v1 endpoints (#9)",
+     "Added dark mode (#24)",
+     "Added CSV export (#26)",
+     "Included Pydantic skills (#30)",
+     "Enabled caching (#42)",
+     "Added new thing (#44)",
+     "Faster startup (#49)",
+     "Added export (#56)"
     ],
     "improved": [
-     "Update stuff (17 changes: #0, #1, #2, #3, ...)",
-     "Drop support for Python 3.10 (#21)",
-     "Rename the --out flag to --output (#22)",
-     "Remove unused helper (#23)",
-     "Make search faster (#29)",
+     "Updated stuff (16 changes: #0, #1, #2, #3, ...)",
+     "Dropped support for Python 3.10 (#21)",
+     "Renamed the --out flag to --output (#22)",
+     "Removed unused helper (#23)",
+     "Made search faster (#29)",
      "Explain tokens (#39)",
-     "Tweak README (#40)",
-     "Improve logout flow (#43)",
-     "Update translations for fr (#45)",
-     "Update translations for de (update-outdated) (#52)",
-     "Deleted the deprecated endpoint (#53)"
+     "Tweaked README (#40)",
+     "Improved logout flow (#43)",
+     "Updated translations for fr (#45)",
+     "Updated translations for de (update-outdated) (#52)",
+     "Documented setup (#55)",
+     "Groq model now defaults to gpt-oss-120b (#57)",
+     "Deleted the deprecated endpoint (#58)"
     ],
     "fixed": [
-     "Crash on save (#25)",
-     "Speed up search (#27)",
-     "Fix Depends with annotations (#31)",
-     "Resolve race in worker (#41)",
-     "Patch typo (#50)"
+     "Fixed crash on save (#25)",
+     "Sped up search (#27)",
+     "Fixed Depends with annotations (#31)",
+     "Resolved race in worker (#41)",
+     "Fixed patch typo (#50)"
     ]
    },
    "risks": [
@@ -2386,15 +2618,15 @@
      ]
     },
     {
-     "ref": "#53",
+     "ref": "#58",
      "title": "deleted the deprecated endpoint",
-     "url": "u53",
+     "url": "u58",
      "reasons": [
       "possibly breaking (drops/removes support or behaviour)"
      ]
     }
    ],
-   "markdown": "## Release notes: `o/r` (last 7 days)\n\n### New\n- Drop v1 endpoints (#9)\n- Dark mode (#24)\n- Add CSV export (#26)\n- Include Pydantic skills (#30)\n- Enable caching (#42)\n- New thing (#44)\n- Faster startup (#49)\n\n### Improved\n- Update stuff (17 changes: #0, #1, #2, #3, ...)\n- Drop support for Python 3.10 (#21)\n- Rename the --out flag to --output (#22)\n- Remove unused helper (#23)\n- Make search faster (#29)\n- Explain tokens (#39)\n- Tweak README (#40)\n- Improve logout flow (#43)\n- Update translations for fr (#45)\n- Update translations for de (update-outdated) (#52)\n- Deleted the deprecated endpoint (#53)\n\n### Fixed\n- Crash on save (#25)\n- Speed up search (#27)\n- Fix Depends with annotations (#31)\n- Resolve race in worker (#41)\n- Patch typo (#50)\n\n## Risky changes (for reviewers)\n- [#42](u42) Enable caching: touches auth/security code (src/Session/store.rb); changes CI/build pipeline (Dockerfile)\n- [#51](u51) refactor!: remove legacy API: marked as a breaking change; removes from API definition (proto/svc.proto)\n- [#0](u0) Update stuff: database migration (db/migrations/0042_add_col.py)\n- [#1](u1) Update stuff: database migration (prisma/schema.prisma)\n- [#2](u2) Update stuff: database migration (sql/seed.sql +2)\n- [#3](u3) Update stuff: dependency change (package-lock.json, package.json)\n- [#4](u4) Bump x from 1 to 2: dependency change\n- [#5](u5) Update stuff: touches auth/security code (src/auth/session.ts)\n- ...and 19 more\n\n_54 changes scanned, grouped from PR titles, 0.0s._\n_Note: a caveat_"
+   "markdown": "## Release notes: `o/r` (last 7 days)\n\n### New\n- Dropped v1 endpoints (#9)\n- Added dark mode (#24)\n- Added CSV export (#26)\n- Included Pydantic skills (#30)\n- Enabled caching (#42)\n- Added new thing (#44)\n- Faster startup (#49)\n- Added export (#56)\n\n### Improved\n- Updated stuff (16 changes: #0, #1, #2, #3, ...)\n- Dropped support for Python 3.10 (#21)\n- Renamed the --out flag to --output (#22)\n- Removed unused helper (#23)\n- Made search faster (#29)\n- Explain tokens (#39)\n- Tweaked README (#40)\n- Improved logout flow (#43)\n- Updated translations for fr (#45)\n- Updated translations for de (update-outdated) (#52)\n- Documented setup (#55)\n- Groq model now defaults to gpt-oss-120b (#57)\n- Deleted the deprecated endpoint (#58)\n\n### Fixed\n- Fixed crash on save (#25)\n- Sped up search (#27)\n- Fixed Depends with annotations (#31)\n- Resolved race in worker (#41)\n- Fixed patch typo (#50)\n\n## Risky changes (for reviewers)\n- [#42](u42) Enable caching: touches auth/security code (src/Session/store.rb); changes CI/build pipeline (Dockerfile)\n- [#51](u51) refactor!: remove legacy API: marked as a breaking change; removes from API definition (proto/svc.proto)\n- [#0](u0) Update stuff: database migration (db/migrations/0042_add_col.py)\n- [#1](u1) Update stuff: database migration (prisma/schema.prisma)\n- [#2](u2) Update stuff: database migration (sql/seed.sql +2)\n- [#3](u3) Update stuff: dependency change (package-lock.json, package.json)\n- [#4](u4) Bump x from 1 to 2: dependency change\n- [#5](u5) Update stuff: touches auth/security code (src/auth/session.ts)\n- ...and 19 more\n\n_59 changes scanned, grouped from PR titles, 0.0s._\n_Note: a caveat_"
   },
   {
    "changes": [
@@ -2558,8 +2790,8 @@
    "notes": {
     "new": [],
     "improved": [
-     "Update translations (6 changes: #100, #101, #102, #103, ...)",
-     "Update stuff (4 changes: #0, #1, #2, #3)"
+     "Updated translations (6 changes: #100, #101, #102, #103, ...)",
+     "Updated stuff (4 changes: #0, #1, #2, #3)"
     ],
     "fixed": []
    },
@@ -2605,7 +2837,7 @@
      ]
     }
    ],
-   "markdown": "## Release notes: `o/r` (last 7 days)\n\n### Improved\n- Update translations (6 changes: #100, #101, #102, #103, ...)\n- Update stuff (4 changes: #0, #1, #2, #3)\n\n## Risky changes (for reviewers)\n- [#0](u0) Update stuff: database migration (db/migrations/0042_add_col.py)\n- [#1](u1) Update stuff: database migration (prisma/schema.prisma)\n- [#2](u2) Update stuff: database migration (sql/seed.sql +2)\n- [#3](u3) Update stuff: dependency change (package-lock.json, package.json)\n- [#4](u4) Bump x from 1 to 2: dependency change\n\n_11 changes scanned, grouped from PR titles, 0.0s._\n_Note: a caveat_"
+   "markdown": "## Release notes: `o/r` (last 7 days)\n\n### Improved\n- Updated translations (6 changes: #100, #101, #102, #103, ...)\n- Updated stuff (4 changes: #0, #1, #2, #3)\n\n## Risky changes (for reviewers)\n- [#0](u0) Update stuff: database migration (db/migrations/0042_add_col.py)\n- [#1](u1) Update stuff: database migration (prisma/schema.prisma)\n- [#2](u2) Update stuff: database migration (sql/seed.sql +2)\n- [#3](u3) Update stuff: dependency change (package-lock.json, package.json)\n- [#4](u4) Bump x from 1 to 2: dependency change\n\n_11 changes scanned, grouped from PR titles, 0.0s._\n_Note: a caveat_"
   },
   {
    "changes": [],
@@ -2616,6 +2848,160 @@
    },
    "risks": [],
    "markdown": "## Release notes: `o/r` (last 7 days)\n\nNothing was merged or committed to the default branch in this window.\n\n_0 changes scanned, grouped from PR titles, 0.0s._\n_Note: a caveat_"
+  }
+ ],
+ "plain": [
+  {
+   "args": [
+    "Add CSV export",
+    "new",
+    null
+   ],
+   "out": "Added CSV export"
+  },
+  {
+   "args": [
+    "Support Groq as an LLM provider alongside Nebius",
+    "new",
+    null
+   ],
+   "out": "Added support for Groq as an LLM provider alongside Nebius"
+  },
+  {
+   "args": [
+    "Default Groq model to gpt-oss-120b with low reasoning effort; clean check errors",
+    "improved",
+    null
+   ],
+   "out": "Groq model now defaults to gpt-oss-120b with low reasoning effort"
+  },
+  {
+   "args": [
+    "Collapse repeated fallback notes; make .env.example safe to source",
+    "improved",
+    null
+   ],
+   "out": "Collapsed repeated fallback notes and made .env.example safe to source"
+  },
+  {
+   "args": [
+    "Speed up search",
+    "improved",
+    null
+   ],
+   "out": "Sped up search"
+  },
+  {
+   "args": [
+    "Crash when saving an empty draft",
+    "fixed",
+    null
+   ],
+   "out": "Fixed crash when saving an empty draft"
+  },
+  {
+   "args": [
+    "Dark mode",
+    "new",
+    "feat"
+   ],
+   "out": "Added dark mode"
+  },
+  {
+   "args": [
+    "Fixes API timeout",
+    "fixed",
+    null
+   ],
+   "out": "Fixed API timeout"
+  },
+  {
+   "args": [
+    "API timeouts on login",
+    "fixed",
+    null
+   ],
+   "out": "Fixed API timeouts on login"
+  },
+  {
+   "args": [
+    "Make search faster",
+    "improved",
+    null
+   ],
+   "out": "Made search faster"
+  },
+  {
+   "args": [
+    "Shipnotes v1: chat agent",
+    "improved",
+    null
+   ],
+   "out": "Shipnotes v1: chat agent"
+  },
+  {
+   "args": [
+    "Add a; fix lint; update docs; remove b",
+    "new",
+    null
+   ],
+   "out": "Added a, updated docs, and removed b"
+  },
+  {
+   "args": [
+    "Add tests; fix lint",
+    "improved",
+    null
+   ],
+   "out": "Added tests"
+  },
+  {
+   "args": [
+    "a",
+    "new",
+    "feat"
+   ],
+   "out": "Added a"
+  },
+  {
+   "args": [
+    "Updates deps",
+    null,
+    null
+   ],
+   "out": "Updated deps"
+  },
+  {
+   "args": [
+    "Resolves #12",
+    "fixed",
+    null
+   ],
+   "out": "Resolved #12"
+  },
+  {
+   "args": [
+    "",
+    "new",
+    null
+   ],
+   "out": ""
+  },
+  {
+   "args": [
+    "Use X; switches Y to Z",
+    "improved",
+    null
+   ],
+   "out": "Use X and switched Y to Z"
+  },
+  {
+   "args": [
+    "Default to dark theme",
+    "improved",
+    null
+   ],
+   "out": "Default to dark theme"
   }
  ]
 }

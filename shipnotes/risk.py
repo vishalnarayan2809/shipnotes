@@ -145,6 +145,30 @@ _NOISE = re.compile(
 )
 
 
+_TOOLING_FILES = {
+    "pytest.ini", "tox.ini", "conftest.py", "noxfile.py", ".gitignore", ".gitattributes", ".dockerignore",
+    ".editorconfig", ".pre-commit-config.yaml", "ruff.toml", ".ruff.toml", ".flake8", "mypy.ini", ".pylintrc",
+    ".python-version", ".nvmrc", ".node-version", ".tool-versions", ".prettierrc", ".prettierignore",
+    ".eslintrc", ".eslintrc.js", ".eslintrc.json", ".eslintignore", "eslint.config.js", "eslint.config.mjs",
+    "jest.config.js", "jest.config.ts", "vitest.config.ts", "vitest.config.js", "codecov.yml", ".coveragerc",
+}
+_PLANNING_DOCS = {"checklist.md", "todo.md", "contributing.md", "code_of_conduct.md", "changelog.md",
+                  "changes.md", "release_notes.md", "maintainers.md"}
+
+
+def _is_internal_file(path: str) -> bool:
+    """Files end users never see: tests, CI, linters and tool config, planning docs."""
+    b = _basename(path)
+    return bool(_TEST.search(path) or _CI.search(path)) or b in _TOOLING_FILES or b in _PLANNING_DOCS
+
+
+def _internal_only(change: Change) -> bool:
+    """Every file is internal or docs, and at least one is internal (README touch-ups ride along)."""
+    files = [f.path for f in change.files]
+    return bool(files) and all(_is_internal_file(p) or _DOCS.search(p) for p in files) \
+        and any(_is_internal_file(p) for p in files)
+
+
 def classify(change: Change) -> tuple[str | None, str]:
     """Return (section, cleaned title). section is 'new' | 'improved' | 'fixed' | None (internal)."""
     labels = {lb.lower() for lb in change.labels}
@@ -166,6 +190,8 @@ def classify(change: Change) -> tuple[str | None, str]:
         return None, title
     if ctype == "deps" or (m and "deps" in (m.group(2) or "")):
         return None, title
+    if _internal_only(change):
+        return None, title
     if emoji_section != "unset":
         return emoji_section, title
     if ctype == "feat" or labels & {"feature", "enhancement", "new feature", "type: feature"}:
@@ -181,6 +207,81 @@ def classify(change: Change) -> tuple[str | None, str]:
     return "improved", title
 
 
+# ---------- plain-language rewrite of a cleaned title (fallback notes, and model answers that copy titles) ----
+
+_PAST = {
+    "add": "Added", "introduce": "Introduced", "implement": "Implemented", "enable": "Enabled",
+    "include": "Included", "allow": "Allowed", "improve": "Improved", "update": "Updated", "make": "Made",
+    "document": "Documented", "collapse": "Collapsed", "cap": "Capped", "remove": "Removed",
+    "rename": "Renamed", "fix": "Fixed", "resolve": "Resolved", "handle": "Handled", "prevent": "Prevented",
+    "avoid": "Avoided", "reduce": "Reduced", "increase": "Increased", "upgrade": "Upgraded", "move": "Moved",
+    "replace": "Replaced", "simplify": "Simplified", "clarify": "Clarified", "polish": "Polished",
+    "tweak": "Tweaked", "change": "Changed", "drop": "Dropped", "deprecate": "Deprecated", "hide": "Hid",
+    "show": "Showed", "display": "Displayed", "cache": "Cached", "limit": "Limited", "restore": "Restored",
+    "create": "Created", "export": "Exported", "rewrite": "Rewrote", "write": "Wrote", "build": "Built",
+    "set": "Set", "keep": "Kept", "return": "Returned", "group": "Grouped", "sort": "Sorted", "skip": "Skipped",
+    "warn": "Warned", "respect": "Respected", "accept": "Accepted", "expose": "Exposed", "rework": "Reworked",
+    "refine": "Refined", "optimize": "Optimized", "translate": "Translated", "migrate": "Migrated",
+    "switch": "Switched", "convert": "Converted", "extend": "Extended", "redesign": "Redesigned",
+    "speed": "Sped", "clean": "Cleaned", "let": "Let", "stop": "Stopped", "retry": "Retried",
+}
+_INTERNAL_CLAUSE = re.compile(
+    r"\b(lint\w*|typos?|tests?|pytest|ci|check errors?|refactor\w*|formatting|ruff|mypy|eslint|prettier|pre-commit)\b",
+    re.I,
+)
+
+
+def _lower_first(s: str) -> str:
+    return s[:1].lower() + s[1:] if s and (len(s) == 1 or not s[1].isupper()) else s
+
+
+def _past(clause: str, section: str | None, ctype: str | None) -> str:
+    m = re.match(r"^default\s+(.+?)\s+to\s+(.+)$", clause, re.I)
+    if m:
+        return f"{m.group(1)[:1].upper()}{m.group(1)[1:]} now defaults to {m.group(2)}"
+    m = re.match(r"^support\s+(.+)$", clause, re.I)
+    if m:
+        return f"Added support for {m.group(1)}"
+    first, _, rest = clause.partition(" ")
+    w = first.lower()
+    base = w if w in _PAST else (w[:-2] if w.endswith("es") and w[:-2] in _PAST else
+                                 (w[:-1] if w.endswith("s") and w[:-1] in _PAST else None))
+    if base:
+        return (_PAST[base] + " " + rest).strip()
+    if section == "fixed" and not w.startswith("fix"):
+        return "Fixed " + _lower_first(clause)
+    if section == "new" and ctype == "feat":
+        return "Added " + _lower_first(clause)
+    return clause
+
+
+def plain(title: str, section: str | None = None, ctype: str | None = None) -> str:
+    """Rewrite a commit-style title as a short past-tense line for users, without inventing anything.
+
+    "Collapse repeated notes; make .env safe" -> "Collapsed repeated notes and made .env safe".
+    Clauses about tests, linting or CI are dropped when another clause is left.
+    """
+    clauses = [c.strip() for c in re.split(r";\s+", title) if c.strip()]
+    if not clauses:
+        return title
+    kept = [c for c in clauses if not _INTERNAL_CLAUSE.search(c)] or clauses[:1]
+    parts = [_past(c, section, ctype) if i == 0 else _lower_first(_past(c, None, None))
+             for i, c in enumerate(kept)]
+    if len(parts) == 1:
+        return parts[0]
+    return ", ".join(parts[:-1]) + (", and " if len(parts) > 2 else " and ") + parts[-1]
+
+
+def _ctype(change: Change) -> str | None:
+    title = change.title.strip()
+    for emo in _GITMOJI:
+        if title.startswith(emo):
+            title = title[len(emo):].lstrip("\ufe0f ").strip()
+            break
+    m = _CC.match(title)
+    return m.group(1).lower() if m else None
+
+
 _GROUP_KEY = re.compile(r"^(.{6,}?)\s+(?:for|in|of)\s+\S", re.I)
 GROUP_MIN = 3
 
@@ -192,7 +293,7 @@ def heuristic_notes(changes: list[Change]) -> dict[str, list[str]]:
         section, title = classify(c)
         if section:
             m = _GROUP_KEY.match(title)
-            grouped[section].append((m.group(1) if m else title, title, c.ref))
+            grouped[section].append((m.group(1) if m else title, plain(title, section, _ctype(c)), c.ref))
     out: dict[str, list[str]] = {}
     for section, items in grouped.items():
         counts: dict[str, int] = {}
@@ -205,7 +306,7 @@ def heuristic_notes(changes: list[Change]) -> dict[str, list[str]]:
                     continue
                 refs = [r for k, _, r in items if k == key]
                 shown = ", ".join(refs[:4]) + (", ..." if len(refs) > 4 else "")
-                lines.append(f"{key} ({len(refs)} changes: {shown})")
+                lines.append(f"{plain(key, section)} ({len(refs)} changes: {shown})")
                 done.add(key)
             else:
                 lines.append(f"{title} ({ref})")

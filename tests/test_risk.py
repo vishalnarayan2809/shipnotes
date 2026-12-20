@@ -69,7 +69,7 @@ def test_classify():
 
 def test_heuristic_notes():
     out = heuristic_notes([ch(title="feat: a", ref="#1"), ch(title="fix: b", ref="#2"), ch(title="ci: c", ref="#3")])
-    assert out == {"new": ["A (#1)"], "improved": [], "fixed": ["B (#2)"]}
+    assert out == {"new": ["Added a (#1)"], "improved": [], "fixed": ["Fixed b (#2)"]}
 
 
 def test_security_word_matching():
@@ -104,5 +104,32 @@ def test_heuristic_notes_collapses_repeats():
     titles = [f"🌐 Update translations for {l} (update-outdated)" for l in ("fr", "de", "es", "ja")]
     cs = [ch(title=t, ref=f"#{i}") for i, t in enumerate(titles)] + [ch(title="Add translations guide", ref="#9")]
     out = heuristic_notes(cs)
-    assert out["improved"] == ["Update translations (4 changes: #0, #1, #2, #3)"]
-    assert out["new"] == ["Add translations guide (#9)"]
+    assert out["improved"] == ["Updated translations (4 changes: #0, #1, #2, #3)"]
+    assert out["new"] == ["Added translations guide (#9)"]
+
+
+def test_plain_rewrites_titles_for_users():
+    from shipnotes.risk import plain
+    assert plain("Add CSV export", "new") == "Added CSV export"
+    assert plain("Support Groq as an LLM provider alongside Nebius", "new") == \
+        "Added support for Groq as an LLM provider alongside Nebius"
+    assert plain("Default Groq model to gpt-oss-120b with low reasoning effort; clean check errors", "improved") == \
+        "Groq model now defaults to gpt-oss-120b with low reasoning effort"
+    assert plain("Collapse repeated fallback notes; make .env.example safe to source", "improved") == \
+        "Collapsed repeated fallback notes and made .env.example safe to source"
+    assert plain("Speed up search", "improved") == "Sped up search"
+    assert plain("Crash when saving an empty draft", "fixed") == "Fixed crash when saving an empty draft"
+    assert plain("Dark mode", "new", "feat") == "Added dark mode"
+    assert plain("Fixes API timeout", "fixed") == "Fixed API timeout"
+    assert plain("API timeouts on login", "fixed") == "Fixed API timeouts on login"
+    assert plain("Make search faster", "improved") == "Made search faster"
+    assert plain("Shipnotes v1: chat agent", "improved") == "Shipnotes v1: chat agent"  # unknown verb: left as is
+
+
+def test_internal_only_changes_leave_user_notes():
+    assert classify(ch(title="Add shipping checklist", files=[("CHECKLIST.md", 29, 0)]))[0] is None
+    assert classify(ch(title="Make pytest find the package", files=[("pytest.ini", 2, 0), ("README.md", 1, 1)]))[0] is None
+    assert classify(ch(title="Add tests", files=[("tests/test_a.py", 20, 0)]))[0] is None
+    # README-only and real code changes still count
+    assert classify(ch(title="Document setup", files=[("README.md", 4, 1)]))[0] == "improved"
+    assert classify(ch(title="Add export", files=[("src/export.py", 40, 0), ("tests/test_export.py", 9, 0)]))[0] == "new"

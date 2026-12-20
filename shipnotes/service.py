@@ -3,13 +3,14 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import time
 
 from . import llm
 from .github import GitHubError, fetch_changes
 from .models import Change, Report, Risk
 from .request import MAX_DAYS, parse_request
-from .risk import find_risks, heuristic_notes
+from .risk import _ctype, classify, find_risks, heuristic_notes, plain
 
 log = logging.getLogger("shipnotes")
 
@@ -45,6 +46,34 @@ def merge_risks(heur: list[Risk], model_risks: list[dict], changes: list[Change]
     return merged
 
 
+_REFS = re.compile(r"\s*\(([^()]*)\)\s*$")
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def unparrot(sections: dict[str, list[str]], changes: list[Change]) -> dict[str, list[str]]:
+    """Rewrite model lines that just repeat a commit/PR title, so users never get raw titles."""
+    by_title: dict[str, Change] = {}
+    for c in changes:
+        by_title[_norm(c.title)] = c
+        by_title[_norm(classify(c)[1])] = c
+    out = {}
+    for key, items in sections.items():
+        fixed = []
+        for item in items:
+            m = _REFS.search(item)
+            text = item[: m.start()] if m else item
+            c = by_title.get(_norm(text))
+            if c is not None:
+                text = plain(classify(c)[1], key, _ctype(c))
+                item = text + (item[m.start():] if m else f" ({c.ref})")
+            fixed.append(item)
+        out[key] = fixed
+    return out
+
+
 async def build_report(repo: str, days: int) -> Report:
     t0 = time.monotonic()
     try:
@@ -68,7 +97,7 @@ async def build_report(repo: str, days: int) -> Report:
                     llm.write_notes(changes, heur_risks, repo, days, timeout=remaining), remaining
                 )
                 if out["new"] or out["improved"] or out["fixed"] or not any(sections.values()):
-                    sections = {k: out[k] for k in ("new", "improved", "fixed")}
+                    sections = unparrot({k: out[k] for k in ("new", "improved", "fixed")}, changes)
                     used_llm = True
                 risks = merge_risks(heur_risks, out["risks"], changes)
             except (llm.LLMError, asyncio.TimeoutError) as e:

@@ -9,7 +9,7 @@ import json
 
 from shipnotes.models import Change, FileChange, Report
 from shipnotes.request import parse_request
-from shipnotes.risk import assess, classify, find_risks, heuristic_notes
+from shipnotes.risk import assess, classify, find_risks, heuristic_notes, plain
 from shipnotes.service import render
 
 REQUESTS = [
@@ -19,6 +19,18 @@ REQUESTS = [
     "give me 2/3 of the notes", "foo/bar last 400 days", "foo/bar last 0 days", "and/or x/y",
     "torvalds/linux past fortnight", "o/r last day", "o/r 5w", "o/r 2 months", "  ", "1/2 3/4 a/b",
     "Check github.com/octo-org/octo.repo, last 10 days", "x/y.git, please", "what about me/proj!",
+]
+
+PLAIN = [
+    ("Add CSV export", "new", None), ("Support Groq as an LLM provider alongside Nebius", "new", None),
+    ("Default Groq model to gpt-oss-120b with low reasoning effort; clean check errors", "improved", None),
+    ("Collapse repeated fallback notes; make .env.example safe to source", "improved", None),
+    ("Speed up search", "improved", None), ("Crash when saving an empty draft", "fixed", None),
+    ("Dark mode", "new", "feat"), ("Fixes API timeout", "fixed", None), ("API timeouts on login", "fixed", None),
+    ("Make search faster", "improved", None), ("Shipnotes v1: chat agent", "improved", None),
+    ("Add a; fix lint; update docs; remove b", "new", None), ("Add tests; fix lint", "improved", None),
+    ("a", "new", "feat"), ("Updates deps", None, None), ("Resolves #12", "fixed", None), ("", "new", None),
+    ("Use X; switches Y to Z", "improved", None), ("Default to dark theme", "improved", None),
 ]
 
 # (title, files, author, labels, body)
@@ -76,6 +88,11 @@ CASES = [
     ("Patch typo", [], "alice", [], ""),
     ("refactor!: remove legacy API", [("proto/svc.proto", 0, 10, "removed")], "alice", [], ""),
     ("🌐 Update translations for de (update-outdated)", [], "alice", [], ""),
+    ("Add shipping checklist", [("CHECKLIST.md", 29, 0)], "alice", [], ""),
+    ("Make pytest find the package", [("pytest.ini", 2, 0), ("README.md", 1, 1)], "alice", [], ""),
+    ("Document setup", [("README.md", 4, 1)], "alice", [], ""),
+    ("Add export", [("src/export.py", 40, 0), ("tests/test_export.py", 9, 0)], "alice", [], ""),
+    ("Default Groq model to gpt-oss-120b; clean check errors", [("shipnotes/llm.py", 5, 2)], "alice", [], ""),
     ("deleted the deprecated endpoint", [("e2e/flow.spec.ts", 1, 1), ("src/big.ts", 500, 0)], "alice", [], ""),
 ]
 
@@ -103,6 +120,7 @@ def main():
         "requests": [{"text": t, **parse_request(t).__dict__} for t in REQUESTS],
         "changes": [{"change": as_dict(c), "assess": assess(c), "classify": list(classify(c))} for c in changes],
         "groups": [],
+        "plain": [{"args": list(a), "out": plain(*a)} for a in PLAIN],
     }
     for g in groups:
         sections = heuristic_notes(g)

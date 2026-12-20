@@ -42,7 +42,7 @@ async def test_answer_falls_back_when_model_fails(monkeypatch):
     monkeypatch.setattr(llm, "write_notes", broken_llm)
     service._cache.clear()
     out = await service.answer("o/r")
-    assert "### Fixed" in out and "Login loop (#5)" in out
+    assert "### Fixed" in out and "Fixed login loop (#5)" in out
     assert "auth/security" in out and "slow or unavailable" in out
 
 
@@ -64,3 +64,16 @@ def test_provider_selection(monkeypatch):
 def test_extra_params_only_for_reasoning_models():
     assert llm.extra_params("openai/gpt-oss-120b") == {"reasoning_effort": "low"}
     assert llm.extra_params("qwen/qwen3.8-27b") == {}
+
+
+def test_unparrot_rewrites_copied_titles_only():
+    changes = [Change("commit", "589a120", "Default Groq model to gpt-oss-120b; clean check errors", "u"),
+               Change("pr", "#7", "feat: dark mode (#7)", "u")]
+    out = service.unparrot({"new": ["Dark mode (#7)"],
+                            "improved": ["Default Groq model to gpt-oss-120b; clean check errors (589a120)",
+                                         "Replies now use a larger model (589a120)"],
+                            "fixed": []}, changes)
+    assert out == {"new": ["Added dark mode (#7)"],
+                   "improved": ["Groq model now defaults to gpt-oss-120b (589a120)",
+                                "Replies now use a larger model (589a120)"],
+                   "fixed": []}

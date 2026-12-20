@@ -29,6 +29,10 @@ test("notes, risk order and markdown match service.render", () => {
   }
 });
 
+test("plain matches risk.plain", () => {
+  for (const p of fx.plain) assert.equal(sn.plain(...p.args), p.out, JSON.stringify(p.args));
+});
+
 test("github helpers", () => {
   const since = new Date("2026-12-13T00:00:00Z");
   const pulls = [

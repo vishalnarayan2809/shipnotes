@@ -176,6 +176,28 @@ const NOISE = new RegExp(
   "iu",
 );
 
+const TOOLING_FILES = new Set([
+  "pytest.ini", "tox.ini", "conftest.py", "noxfile.py", ".gitignore", ".gitattributes", ".dockerignore",
+  ".editorconfig", ".pre-commit-config.yaml", "ruff.toml", ".ruff.toml", ".flake8", "mypy.ini", ".pylintrc",
+  ".python-version", ".nvmrc", ".node-version", ".tool-versions", ".prettierrc", ".prettierignore",
+  ".eslintrc", ".eslintrc.js", ".eslintrc.json", ".eslintignore", "eslint.config.js", "eslint.config.mjs",
+  "jest.config.js", "jest.config.ts", "vitest.config.ts", "vitest.config.js", "codecov.yml", ".coveragerc",
+]);
+const PLANNING_DOCS = new Set(["checklist.md", "todo.md", "contributing.md", "code_of_conduct.md", "changelog.md",
+  "changes.md", "release_notes.md", "maintainers.md"]);
+
+// Files end users never see: tests, CI, linters and tool config, planning docs.
+function isInternalFile(path) {
+  const b = basename(path);
+  return TEST.test(path) || CI.test(path) || TOOLING_FILES.has(b) || PLANNING_DOCS.has(b);
+}
+
+// Every file is internal or docs, and at least one is internal (README touch-ups ride along).
+function internalOnly(change) {
+  const files = (change.files || []).map((f) => f.path);
+  return files.length > 0 && files.every((p) => isInternalFile(p) || DOCS.test(p)) && files.some(isInternalFile);
+}
+
 const capFirst = (s) => { const a = Array.from(s); return a.length ? a[0].toUpperCase() + a.slice(1).join("") : s; };
 
 export function classify(change) {
@@ -196,6 +218,7 @@ export function classify(change) {
 
   if (DEP_BOTS.has((change.author || "").toLowerCase()) || SKIP_TYPES.has(ctype) || NOISE.test(title)) return [null, title];
   if (ctype === "deps" || (m && (m[2] || "").includes("deps"))) return [null, title];
+  if (internalOnly(change)) return [null, title];
   if (emojiSection !== "unset") return [emojiSection, title];
   const has = (...xs) => xs.some((x) => labels.has(x));
   if (ctype === "feat" || has("feature", "enhancement", "new feature", "type: feature")) return ["new", title];
@@ -207,6 +230,65 @@ export function classify(change) {
   return ["improved", title];
 }
 
+// ---------- plain-language rewrite (risk.py: plain) ----------
+const PAST = {
+  add: "Added", introduce: "Introduced", implement: "Implemented", enable: "Enabled",
+  include: "Included", allow: "Allowed", improve: "Improved", update: "Updated", make: "Made",
+  document: "Documented", collapse: "Collapsed", cap: "Capped", remove: "Removed",
+  rename: "Renamed", fix: "Fixed", resolve: "Resolved", handle: "Handled", prevent: "Prevented",
+  avoid: "Avoided", reduce: "Reduced", increase: "Increased", upgrade: "Upgraded", move: "Moved",
+  replace: "Replaced", simplify: "Simplified", clarify: "Clarified", polish: "Polished",
+  tweak: "Tweaked", change: "Changed", drop: "Dropped", deprecate: "Deprecated", hide: "Hid",
+  show: "Showed", display: "Displayed", cache: "Cached", limit: "Limited", restore: "Restored",
+  create: "Created", export: "Exported", rewrite: "Rewrote", write: "Wrote", build: "Built",
+  set: "Set", keep: "Kept", return: "Returned", group: "Grouped", sort: "Sorted", skip: "Skipped",
+  warn: "Warned", respect: "Respected", accept: "Accepted", expose: "Exposed", rework: "Reworked",
+  refine: "Refined", optimize: "Optimized", translate: "Translated", migrate: "Migrated",
+  switch: "Switched", convert: "Converted", extend: "Extended", redesign: "Redesigned",
+  speed: "Sped", clean: "Cleaned", let: "Let", stop: "Stopped", retry: "Retried",
+};
+const hasPast = (w) => Object.prototype.hasOwnProperty.call(PAST, w);
+const INTERNAL_CLAUSE = /\b(lint\w*|typos?|tests?|pytest|ci|check errors?|refactor\w*|formatting|ruff|mypy|eslint|prettier|pre-commit)\b/i;
+
+const lowerFirst = (s) => (s && (s.length === 1 || s[1] === s[1].toLowerCase()) ? s[0].toLowerCase() + s.slice(1) : s);
+
+function past(clause, section, ctype) {
+  let m = /^default\s+(.+?)\s+to\s+(.+)$/i.exec(clause);
+  if (m) return `${m[1][0].toUpperCase()}${m[1].slice(1)} now defaults to ${m[2]}`;
+  m = /^support\s+(.+)$/i.exec(clause);
+  if (m) return `Added support for ${m[1]}`;
+  const sp = clause.indexOf(" ");
+  const first = sp === -1 ? clause : clause.slice(0, sp);
+  const rest = sp === -1 ? "" : clause.slice(sp + 1);
+  const w = first.toLowerCase();
+  const base = hasPast(w) ? w : (w.endsWith("es") && hasPast(w.slice(0, -2)) ? w.slice(0, -2)
+    : (w.endsWith("s") && hasPast(w.slice(0, -1)) ? w.slice(0, -1) : null));
+  if (base) return (PAST[base] + " " + rest).trim();
+  if (section === "fixed" && !w.startsWith("fix")) return "Fixed " + lowerFirst(clause);
+  if (section === "new" && ctype === "feat") return "Added " + lowerFirst(clause);
+  return clause;
+}
+
+/** Rewrite a commit-style title as a short past-tense line for users, without inventing anything. */
+export function plain(title, section = null, ctype = null) {
+  const clauses = title.split(/;\s+/).map((c) => c.trim()).filter(Boolean);
+  if (!clauses.length) return title;
+  let kept = clauses.filter((c) => !INTERNAL_CLAUSE.test(c));
+  if (!kept.length) kept = clauses.slice(0, 1);
+  const parts = kept.map((c, i) => (i === 0 ? past(c, section, ctype) : lowerFirst(past(c, null, null))));
+  if (parts.length === 1) return parts[0];
+  return parts.slice(0, -1).join(", ") + (parts.length > 2 ? ", and " : " and ") + parts[parts.length - 1];
+}
+
+function changeType(change) {
+  let title = change.title.trim();
+  for (const [emo] of GITMOJI) {
+    if (title.startsWith(emo)) { title = title.slice(emo.length).replace(/^[\ufe0f ]+/, "").trim(); break; }
+  }
+  const m = CC.exec(title);
+  return m ? m[1].toLowerCase() : null;
+}
+
 const GROUP_KEY = /^(.{6,}?)\s+(?:for|in|of)\s+\S/i;
 
 export function heuristicNotes(changes) {
@@ -215,7 +297,7 @@ export function heuristicNotes(changes) {
     const [section, title] = classify(c);
     if (section) {
       const m = GROUP_KEY.exec(title);
-      grouped[section].push([m ? m[1] : title, title, c.ref]);
+      grouped[section].push([m ? m[1] : title, plain(title, section, changeType(c)), c.ref]);
     }
   }
   const out = {};
@@ -229,7 +311,7 @@ export function heuristicNotes(changes) {
         if (done.has(key)) continue;
         const refs = items.filter(([k]) => k === key).map(([, , r]) => r);
         const shown = refs.slice(0, 4).join(", ") + (refs.length > 4 ? ", ..." : "");
-        lines.push(`${key} (${refs.length} changes: ${shown})`);
+        lines.push(`${plain(key, section)} (${refs.length} changes: ${shown})`);
         done.add(key);
       } else {
         lines.push(`${title} (${ref})`);
