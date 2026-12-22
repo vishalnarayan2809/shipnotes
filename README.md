@@ -12,7 +12,7 @@ Built for Merry Shipmas (Fetch.ai "Hire Your Next Agent"; Nebius "Run on Open Mo
 **Try it without an account:** the page in [`docs/`](docs/) (served by GitHub Pages) shows a real run and lets anyone run
 Shipnotes' rule path on any public repo straight from their browser: same GitHub requests, same risk rules,
 notes grouped from titles (the ASI:One agent adds the model-written notes). `docs/assets/shipnotes.js` is a 1:1 port of
-`request.py`/`risk.py`; `node --test tests/js/` checks it against the Python answers in `tests/js/fixtures.json`.
+`request.py`/`risk.py`; `node --test tests/js/parity.test.mjs` checks it against the Python answers in `tests/js/fixtures.json`.
 
 ## How a request flows
 
@@ -59,7 +59,7 @@ With no LLM key at all, notes are grouped from PR titles; the risk list is the s
 ## Run
 
 ```bash
-pytest -q                                              # unit tests (expect 31 passed)
+pytest -q                                              # unit tests (expect 37 passed)
 python scripts/check_llm.py                            # verify key, model, latency
 python -m shipnotes.cli "fastapi/fastapi last 7 days"  # one job, no agent, prints timing
 AGENT_MAILBOX=false python scripts/chat_smoke.py       # chat protocol round trip, in-process
@@ -84,3 +84,7 @@ python -m http.server -d docs 8000                     # preview the guest page 
 
 - Public repos, default branch only. Up to 25 merged PRs (newest first) and up to 10 direct commits per job; max window 31 days.
 - Merged PRs are found from the 100 most recently updated closed PRs; extremely busy repos may lose a few older merges.
+
+## License
+
+[MIT](LICENSE)
