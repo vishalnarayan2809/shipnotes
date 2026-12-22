@@ -1,7 +1,7 @@
 """Writes tests/js/fixtures.json: inputs plus the Python code's answers, for the JS parity test.
 
 Run from the repo root after changing shipnotes/risk.py or shipnotes/request.py:
-    PYTHONPATH=. python tests/js/make_fixtures.py && node --test tests/js/
+    PYTHONPATH=. python tests/js/make_fixtures.py && node --test tests/js/parity.test.mjs
 """
 from __future__ import annotations
 
